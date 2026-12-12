@@ -352,6 +352,8 @@ const SB_URL='https://ooboreircxfohdhrgaeg.supabase.co';
 const SB_KEY='sb_publishable_yjw_xum4PTKscr4tM7u1VA_QC_fZcJa';
 const LOCAL=!SB_URL;
 
+/* A player counts as new (faster-moving rating) for their first few games, unless marked settled (e.g. imported regulars). */
+const isNew=p=>!p.settled&&p.g<S.settings.newGames;
 const DEF=()=>({rev:0,settings:{courts:6,mode:'balanced',k:32,kNew:64,newGames:10},players:{},courts:[null,null,null,null,null,null],pairs:{},opps:{},sessionStart:Date.now()});
 let busy=0,S=DEF(),games=[],sb=null,canEdit=LOCAL,remoteRev=0,tab='session',selId=null,outSel=null,chain=Promise.resolve(),gT=null;const draft={};
 const $=s=>document.querySelector(s);
@@ -492,7 +494,7 @@ function finish(ci){const c=S.courts[ci],d=getDraft(ci),sa=parseInt(d.a,10),sb2=
   const ra=avg(c.a),rb=avg(c.b),eA=expA(ra,rb),aWon=sa>sb2,margin=Math.abs(sa-sb2),wd=aWon?ra-rb:rb-ra;
   const mult=Math.log(margin+1)/Math.log(7)*(2.2/(Math.max(wd,-1500)*0.001+2.2));
   const now=Date.now(),dl={};
-  const apply=(ids,res,E)=>ids.forEach(id=>{const p=P(id);if(!p)return;const K=p.g<S.settings.newGames?S.settings.kNew:S.settings.k;const x=Math.round(K*mult*(res-E)*10)/10;dl[id]=x;p.r=Math.round((p.r+x)*10)/10;p.g++;res?p.w++:p.l++;p.sg++;p.lastFree=now});
+  const apply=(ids,res,E)=>ids.forEach(id=>{const p=P(id);if(!p)return;const K=isNew(p)?S.settings.kNew:S.settings.k;const x=Math.round(K*mult*(res-E)*10)/10;dl[id]=x;p.r=Math.round((p.r+x)*10)/10;p.g++;res?p.w++:p.l++;p.sg++;p.lastFree=now});
   apply(c.a,aWon?1:0,eA);apply(c.b,aWon?0:1,1-eA);bump(c.a,c.b,1);
   const W=aWon?c.a:c.b,L=aWon?c.b:c.a;
   const g={id:uid('g'),t:now,court:ci+1,w:W,l:L,wn:W.map(nm),ln:L.map(nm),ws:Math.max(sa,sb2),ls:Math.min(sa,sb2),d:dl};
@@ -559,7 +561,7 @@ function renderLadder(){
   const f=$('#ladSearch').value.trim().toLowerCase();
   const all=Object.keys(S.players).sort((a,b)=>R(b)-R(a));
   const rows=all.map((id,i)=>[id,i+1]).filter(([id])=>!f||P(id).name.toLowerCase().includes(f));
-  $('#ladder').innerHTML=rows.map(([id,rk])=>{const p=P(id);return `<tr data-act="view" data-id="${esc(id)}"><td class="rk">${rk}</td><td>${esc(p.name)}${p.g<S.settings.newGames?'<span class="prov">New</span>':''}</td><td class="r"><b>${Math.round(p.r)}</b></td><td class="r">${p.g}</td><td class="r">${p.w}–${p.l}</td></tr>`}).join('')||`<tr><td colspan="5" class="mute">${all.length?'No matching players.':'No players yet.'}</td></tr>`;
+  $('#ladder').innerHTML=rows.map(([id,rk])=>{const p=P(id);return `<tr data-act="view" data-id="${esc(id)}"><td class="rk">${rk}</td><td>${esc(p.name)}${isNew(p)?'<span class="prov">New</span>':''}</td><td class="r"><b>${Math.round(p.r)}</b></td><td class="r">${p.g}</td><td class="r">${p.w}–${p.l}</td></tr>`}).join('')||`<tr><td colspan="5" class="mute">${all.length?'No matching players.':'No players yet.'}</td></tr>`;
   const p=selId&&P(selId);
   if(!p){$('#profile').innerHTML='';return}
   const rk=all.indexOf(selId)+1,mine=games.filter(g=>g.d&&selId in g.d).slice(0,12);
@@ -607,7 +609,7 @@ const acts={
   saveEdit(){const p=P(selId);if(!p)return;const n=$('#eName').value.trim(),er=$('#eR'),r=er?parseFloat(er.value):NaN;if(n)p.name=n;if(isFinite(r)&&Math.round(r)!==Math.round(p.r))p.r=r;commit();toast('Saved')},
   delP(){if(onCourt().has(selId)){toast('Take them off court first');return}delete S.players[selId];selId=null;commit();toast('Player deleted')},
   undo:b=>undo(b.dataset.id),
-  async resetRatings(){for(const p of Object.values(S.players)){Object.assign(p,{r:1500,g:0,w:0,l:0,sg:0})}S.courts=S.courts.map(()=>null);S.pairs={};S.opps={};S.sessionStart=Date.now();
+  async resetRatings(){for(const p of Object.values(S.players)){Object.assign(p,{r:1500,g:0,w:0,l:0,sg:0,settled:false})}S.courts=S.courts.map(()=>null);S.pairs={};S.opps={};S.sessionStart=Date.now();
     if(await commit()&&await clearGames())toast('Ratings reset and results cleared')},
   async wipe(){if($('#wipeTxt').value.trim().toUpperCase()!=='DELETE'){toast('Type DELETE in the box first');return}
     const keep=S.settings,n=S.courts.length;S=DEF();S.settings=keep;S.courts=Array(n).fill(null);S.rev=1;selId=null;
