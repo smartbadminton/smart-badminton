@@ -2,222 +2,345 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Smart Badminton">
-<meta name="theme-color" content="#0f3d66">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <title>Smart Badminton</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d66'/%3E%3Cpath d='M20 14l12 30 12-30z' fill='%23fff'/%3E%3Ccircle cx='32' cy='47' r='7' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F97316'/%3E%3Cpath d='M12 9h40L38.5 38h-13z' fill='%230F172A'/%3E%3Ccircle cx='32' cy='47' r='9' fill='%230F172A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--card:light-dark(#f5f6f2,#13202e);--ink:light-dark(#0c1b2a,#e8eef3);--mute:light-dark(#566472,#93a3b2);--line:light-dark(#dde2e6,#24364a);--navy:#0f3d66;--mat:#1d7a5a;--mat2:#17664b;--shut:#ffd23f;--bad:#c2412d}
+/* Smart Badminton design system (from ui-ux-pro-max: Sports/Fitness type pairing, energy orange + success green,
+   app-shell pattern, vibrant block style). Semantic tokens only; light/dark follow the device setting. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F1F5F9,#111827);
+  --surface:light-dark(#FFFFFF,#1F2937);
+  --surface-2:light-dark(#F8FAFC,#273244);
+  --ink:light-dark(#0F172A,#F8FAFC);
+  --ink-2:light-dark(#475569,#CBD5E1);
+  --line:light-dark(#CBD5E1,#374151);
+  --primary:light-dark(#EA580C,#F97316);
+  --on-primary:#0F172A;
+  --primary-ink:light-dark(#C2410C,#FDBA74);
+  --primary-soft:light-dark(#FFEDD5,#3B2A1E);
+  --win:light-dark(#15803D,#4ADE80);
+  --loss:light-dark(#B91C1C,#F87171);
+  --mat:#166534;--mat-2:#14532D;
+  --ring:light-dark(#EA580C,#FB923C);
+  --r-sm:8px;--r-md:12px;--r-lg:16px;
+  --sh:light-dark(0 1px 2px rgb(15 23 42/.06),0 1px 2px rgb(0 0 0/.3));
+  --t-fast:150ms;--t-med:220ms;--ease:cubic-bezier(.2,.7,.2,1);
+  --nav-h:64px;
+}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:28px}h3{font-size:20px}
 button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--shut);outline-offset:2px}
-.pri{background:var(--shut);border-color:#e0b520;color:#1b1600}
-.dang{color:var(--bad)}
-input,textarea,select{font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;min-height:44px}
-.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
-.mute{color:var(--mute)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{min-height:44px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+button:hover{border-color:var(--ink-2)}
+button:active{background:var(--surface-2)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.pri{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.pri:hover{border-color:var(--ink)}.pri:active{background:var(--primary);filter:brightness(.92)}
+.ghost{background:transparent}
+.dang{color:var(--loss)}
+input,textarea,select{font-size:16px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mute{color:var(--ink-2)}.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hide{display:none!important}.ro .ed{display:none!important}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.sec{padding-block:20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-header{background:var(--navy);color:#fff;padding:18px max(4vw,14px) 12px;padding-top:max(18px,env(safe-area-inset-top))}
-.htop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-header h1{font-size:clamp(30px,6vw,44px)}header h1 span{color:var(--shut)}
-#authBtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;flex:none}
-.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:15px;color:#cfe0ee}
-.stats b{font:700 24px "Barlow Condensed",sans-serif;color:#fff;margin-right:4px}
-#status{font-size:13px;color:#cfe0ee;display:flex;align-items:center;gap:6px}
-#status i{width:8px;height:8px;border-radius:50%;background:#8aa}#status.on i{background:#4ade80}
-#signin{background:var(--card);border-bottom:1px solid var(--line);padding:16px max(4vw,14px)}
-#signin form{display:grid;gap:10px;max-width:420px}
-nav{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--navy);padding:0 max(4vw,14px)}
-nav button{background:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:#cfe0ee;font:600 18px "Barlow Condensed",sans-serif;flex:none}
-nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--shut)}
 </style>
 </head>
 <body class="ro">
-<header>
-  <div class="htop"><h1>Smart <span>Badminton</span></h1><button id="authBtn" data-act="auth">Organiser sign in</button></div>
-  <div class="stats"><span><b id="sPresent">0</b>here</span><span><b id="sPlaying">0</b>on court</span><span><b id="sWaiting">0</b>waiting</span><span id="status"><i></i><span>Connecting…</span></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-courts" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-ladder" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 10l-4.6 3.6L17 20l-5-3.4L7 20l1.6-6.4L4 10l5.8-1.4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top-in{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--primary);display:grid;place-items:center;flex:none}
+.brand h1{font-size:26px;letter-spacing:.2px}
+.brand h1 span{color:var(--primary-ink)}
+#status{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#status i{width:8px;height:8px;border-radius:50%;background:var(--ink-2);flex:none}
+#status.on i{background:var(--win)}
+#authBtn{flex:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-block:12px}
+.kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.kpi b{display:block;font:700 28px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--ink-2)}
+.kpi.hl{background:var(--primary-soft);border-color:transparent}
+.stat-row{display:flex;justify-content:flex-end;padding-bottom:10px}
+@media(max-width:560px){.kpis{padding-block:8px}.kpi{padding:6px 10px}.kpi b{font-size:24px}.kpi span{font-size:13px}.stat-row{padding-bottom:8px}.brand h1{font-size:22px}#authBtn .lbl{display:none}#authBtn{width:44px;padding:0}.stat-row{justify-content:flex-start}}
+#signin{background:var(--surface);border-bottom:1px solid var(--line)}
+#signin form{display:grid;gap:10px;max-width:420px;padding-block:16px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4.5 3.5 19.5 3.5 14.4 14.2 9.6 14.2z" fill="#0F172A"/><path d="M9.2 3.5 11 14M14.8 3.5 13 14" stroke="#F97316" stroke-width="1.3"/><circle cx="12" cy="17.6" r="3.4" fill="#0F172A"/></svg></span><h1>Smart <span>Badminton</span></h1></div>
+      <button id="authBtn" data-act="auth" class="ghost" aria-label="Organiser sign in"><svg class="ic" aria-hidden="true"><use id="authIc" href="#i-in"/></svg><span class="lbl" id="authLbl">Organiser sign in</span></button>
+    </div>
+    <div class="kpis" aria-label="Session summary">
+      <div class="kpi"><b id="sPresent">0</b><span>here</span></div>
+      <div class="kpi hl"><b id="sPlaying">0</b><span>on court</span></div>
+      <div class="kpi"><b id="sWaiting">0</b><span>waiting</span></div>
+    </div>
+    <div class="stat-row"><span id="status" role="status"><i></i><span>Connecting…</span></span></div>
+  </div>
 </header>
 <div id="signin" class="hide">
-  <form id="siForm">
-    <h3 style="font-size:22px">Organiser sign in</h3>
-    <input id="siEmail" type="email" autocomplete="username" placeholder="Email" required aria-label="Email">
-    <input id="siPass" type="password" autocomplete="current-password" placeholder="Password" required aria-label="Password">
+  <form id="siForm" class="wrap">
+    <h3>Organiser sign in</h3>
+    <label class="small mute" for="siEmail">Email</label>
+    <input id="siEmail" type="email" autocomplete="username" required>
+    <label class="small mute" for="siPass">Password</label>
+    <input id="siPass" type="password" autocomplete="current-password" required>
     <div class="row"><button class="pri" type="submit">Sign in</button><button type="button" data-act="auth">Cancel</button></div>
-    <p class="mute" style="margin:0;font-size:14px">Players don’t need to sign in: the ladder, courts and results are visible to everyone with the link.</p>
+    <p class="mute small" style="margin:0">Players don’t need to sign in: the ladder, courts and results are visible to everyone with the link.</p>
   </form>
 </div>
-<nav role="tablist">
-  <button data-tab="session" aria-selected="true">Session</button>
-  <button data-tab="players" aria-selected="false">Ladder</button>
-  <button data-tab="history" aria-selected="false">Results</button>
-  <button data-tab="setup" aria-selected="false" class="ed">Setup</button>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px}
+nav.tabs button{border:0;border-radius:0;background:none;color:var(--ink-2);min-height:52px;padding:0 14px;border-bottom:3px solid transparent;font:600 17px "Barlow Condensed",sans-serif;letter-spacing:.3px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--primary)}
+nav.tabs button:hover{color:var(--ink)}
+@media(max-width:767px){
+  nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs .wrap{padding:0}
+  nav.tabs button{flex:1;flex-direction:column;gap:2px;min-height:var(--nav-h);border-bottom:0;border-top:3px solid transparent;font-size:14px;padding:0 4px}
+  nav.tabs button[aria-selected=true]{border-top-color:var(--primary);border-bottom:0;color:var(--primary-ink)}
+  body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+}
+@media(min-width:768px){nav.tabs .ic{display:none}}
+</style>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <div class="wrap">
+    <button data-tab="session" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-courts"/></svg>Session</button>
+    <button data-tab="players" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-ladder"/></svg>Ladder</button>
+    <button data-tab="history" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Results</button>
+    <button data-tab="setup" role="tab" aria-selected="false" class="ed"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Setup</button>
+  </div>
 </nav>
 
 <style>
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
-.step{display:flex;align-items:center;gap:6px}.step b{min-width:2ch;text-align:center;font:700 22px "Barlow Condensed",sans-serif}
-.courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.court{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ch h3{font-size:22px}
-.mat{background:var(--mat);border:3px solid #fff;border-radius:6px;color:#fff;box-shadow:inset 0 -40px 60px -40px var(--mat2)}
-.half{display:flex;align-items:center;gap:10px;padding:12px 10px;min-height:96px}
+.session{display:grid;gap:20px}
+@media(min-width:1100px){.session{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.side{position:sticky;top:64px}}
+.step{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:2px}
+.step button{border:0;width:44px;padding:0;font-size:20px;background:none}
+.step b{min-width:2.2ch;text-align:center;font:700 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.court{padding:12px;display:grid;gap:10px}
+.ch{display:flex;justify-content:space-between;align-items:center}
+.ch h3{font-size:20px}
+.badge{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mat{background:linear-gradient(180deg,var(--mat),var(--mat-2));border:2px solid rgb(255 255 255/.85);border-radius:var(--r-sm);color:#fff;position:relative}
+.half{display:flex;align-items:center;gap:10px;padding:10px}
 .names{flex:1;display:grid;gap:6px}
-.chip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(0,0,0,.18);border-radius:8px;padding:4px 4px 4px 10px;font-weight:600;min-height:42px}
-.chip small{font-weight:500;opacity:.8;margin-left:6px}
-.chip button{min-height:34px;min-width:34px;padding:0;background:transparent;border:0;color:#fff;opacity:.8;font-size:18px}
-.chip.out{background:var(--shut);color:#1b1600;flex-wrap:wrap;padding:6px}
-.chip.out .ob{display:flex;gap:6px}
-.chip.out{display:grid;gap:6px;justify-content:stretch}.chip.out .pick{width:100%;min-height:40px;padding:6px 8px;font-size:16px;background:#fff;color:#1b1600;border:0}
-.mute2{font-size:13px;line-height:1.3}
-.chip.out .ob button.sw{background:#1b1600;color:#fff;flex:1;white-space:nowrap}
-.chip.out .ob button[data-act=outCancel]{flex:none;width:44px}
-.chip.out .ob button{background:#fff;color:#1b1600;opacity:1;font-size:15px;padding:0 12px;border-radius:8px;min-height:38px}
-.sc{width:64px;text-align:center;font:700 26px "Barlow Condensed",sans-serif;background:#fff;color:#0c1b2a;border:0}
-.net{border-top:3px dashed #fff;position:relative;height:0}
-.net span{position:absolute;right:8px;top:-13px;background:var(--shut);color:#1b1600;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
-.empty{min-height:150px;display:grid;place-items:center;font:600 18px "Barlow Condensed",sans-serif;opacity:.85}
-.cf{display:flex;gap:8px;margin-top:10px}.cf .pri{flex:1}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgb(0 0 0/.22);border-radius:var(--r-sm);padding:0 0 0 10px;font-weight:600;min-height:44px;border:2px solid transparent;transition:border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
+.chip small{font-weight:500;opacity:.85;margin-left:6px;font-variant-numeric:tabular-nums}
+.chip button{min-height:44px;width:44px;padding:0;background:transparent;border:0;color:#fff;opacity:.85}
+.chip button:hover{opacity:1}
+.chip.sel{border-color:#FDBA74;background:rgb(249 115 22/.28)}
+.sc::placeholder{color:#94A3B8}
+.sc{width:60px;min-height:52px;text-align:center;font:700 26px "Barlow Condensed",sans-serif;background:#fff;color:#0F172A;border:0;padding:0;flex:none}
+.net{border-top:2px dashed rgb(255 255 255/.9);position:relative;height:0;margin:0 10px}
+.net span{position:absolute;right:0;top:-12px;background:var(--primary);color:var(--on-primary);font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{min-height:150px;display:grid;place-items:center;font:600 18px "Barlow Condensed",sans-serif;opacity:.9}
+.cf{display:flex;gap:8px}.cf .pri{flex:1}
+/* swap panel */
+.swp{border:2px solid var(--primary);border-radius:var(--r-md);padding:10px;display:grid;gap:8px;background:var(--surface-2)}
+.swp-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.swp-h b{font:700 18px "Barlow Condensed",sans-serif}
+.srch{position:relative}
+.srch .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
+.srch input{padding-left:40px}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:232px;overflow:auto;overscroll-behavior:contain}
+.opt{width:100%;justify-content:space-between;text-align:left;min-height:44px;padding:0 12px;background:var(--surface)}
+.opt .who{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.opt .who small{font-weight:500;color:var(--ink-2);font-size:13px}
+.opt .ic{color:var(--primary-ink);visibility:hidden}
+.opt[aria-selected=true]{border-color:var(--primary);background:var(--primary-soft)}
+.opt[aria-selected=true] .ic{visibility:visible}
+.swp-f{display:flex;gap:8px}.swp-f .pri{flex:1}
+.swp .note{font-size:13px;color:var(--ink-2);margin:0}
 </style>
-<main id="tab-session">
-<section class="band">
-  <div class="bar">
-    <h2 style="font-size:32px">Courts</h2>
-    <div class="row ed">
-      <div class="step"><button data-act="courts-" aria-label="Fewer courts">−</button><b id="nCourts">6</b><button data-act="courts+" aria-label="More courts">+</button></div>
-      <button class="pri" data-act="fill">Fill empty courts</button>
+<main id="tab-session" class="wrap sec">
+<div class="session">
+  <section aria-labelledby="hCourts">
+    <div class="sec-h">
+      <h2 id="hCourts">Courts</h2>
+      <div class="row ed">
+        <div class="step" aria-label="Number of courts"><button data-act="courts-" aria-label="Fewer courts">−</button><b id="nCourts">6</b><button data-act="courts+" aria-label="More courts">+</button></div>
+        <button class="pri" data-act="fill"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Fill empty courts</button>
+      </div>
     </div>
-  </div>
-  <div id="courts" class="courts"></div>
-</section>
+    <div id="courts" class="courts"></div>
+  </section>
 
 <style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
-ol.q{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-ol.q li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:10px;padding:4px 4px 4px 12px;min-height:48px}
+.side{display:grid;gap:16px}
+.panel{padding:16px;display:grid;gap:10px}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+ol.q{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.q li{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:4px 4px 4px 8px;min-height:52px}
 ol.q li .n{flex:1;font-weight:600;line-height:1.25}
-ol.q li .m{display:block;font-size:14px;font-weight:400;color:var(--mute)}
-ol.q li button{padding:0 12px}
-.pos{font:700 18px "Barlow Condensed",sans-serif;color:var(--mute);width:2ch}
-.grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pc{min-height:44px;border-radius:22px;padding:0 14px;font-weight:600}
-.pc[aria-pressed=true]{background:var(--mat);border-color:var(--mat);color:#fff}
+ol.q li .m{display:block;font-size:13px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+ol.q li button{padding:0 12px;background:var(--surface)}
+.pos{font:700 16px "Barlow Condensed",sans-serif;color:var(--ink-2);width:26px;height:26px;border-radius:999px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-variant-numeric:tabular-nums}
+ol.q li:first-child .pos{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;max-height:420px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.pc{min-height:44px;border-radius:999px;padding:0 14px;font-weight:600;background:var(--surface-2)}
+.pc[aria-pressed=true]{background:var(--win);border-color:var(--win);color:light-dark(#fff,#052e16)}
 </style>
-<section class="band" style="padding-top:0">
-  <div class="two">
-    <div>
-      <h2 style="font-size:28px">Up next</h2>
-      <p class="mute" style="margin:4px 0 0;font-size:14px">Longest wait first.</p>
+  <aside class="side">
+    <section class="card panel" aria-labelledby="hNext">
+      <div class="panel-h"><h2 id="hNext">Up next</h2><span class="mute small">Longest wait first</span></div>
       <ol class="q" id="queue"></ol>
       <div id="resting"></div>
-    </div>
-    <div class="ed">
-      <h2 style="font-size:28px">Check in</h2>
-      <div class="row" style="margin-top:8px"><input id="ciSearch" type="search" placeholder="Search players" style="flex:1" aria-label="Search players"><button data-act="newSession" data-confirm>New session</button></div>
+    </section>
+    <section class="card panel ed" aria-labelledby="hCheck">
+      <div class="panel-h"><h2 id="hCheck">Check in</h2><button data-act="newSession" data-confirm class="small">New session</button></div>
+      <div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="ciSearch" type="search" placeholder="Search players" aria-label="Search players to check in"></div>
       <div class="grid" id="checkin"></div>
-    </div>
-  </div>
-</section>
+    </section>
+  </aside>
+</div>
 </main>
 
 <style>
-table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:13px;color:var(--mute);font-weight:600}
+.ladder-wrap{overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--ink-2);font-weight:600;background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
-.rk{font:700 20px "Barlow Condensed",sans-serif}
-.panel{background:var(--card);border-radius:14px;padding:16px;margin:14px 0;display:grid;gap:10px}
-.prov{font-size:12px;background:var(--shut);color:#1b1600;border-radius:10px;padding:1px 7px;margin-left:6px;font-weight:600}
+tbody tr{cursor:pointer;transition:background-color var(--t-fast) var(--ease)}
+tbody tr:hover{background:var(--surface-2)}
+.rk{font:700 18px "Barlow Condensed",sans-serif;color:var(--ink-2);width:3ch}
+tbody tr:nth-child(-n+3) .rk{color:var(--primary-ink)}
+.prov{font-size:12px;background:var(--primary-soft);color:var(--primary-ink);border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:700}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center}
-.big{display:flex;gap:24px;flex-wrap:wrap}.big div{font-size:14px;color:var(--mute)}.big b{display:block;font:700 30px "Barlow Condensed",sans-serif;color:var(--ink)}
-.mini{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
-.mini li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}
-.up{color:var(--mat)}.dn{color:var(--bad)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.big div{font-size:14px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-md);padding:8px 12px}
+.big b{display:block;font:700 28px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini{list-style:none;padding:0;margin:0;display:grid;font-size:15px}
+.mini li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+.up{color:var(--win);font-weight:600}.dn{color:var(--loss);font-weight:600}
+.lad-grid{display:grid;gap:16px;grid-template-areas:'prof' 'table' 'add'}
+#profile:empty{display:none}#profile{grid-area:prof;scroll-margin-top:72px}.ladder-wrap{grid-area:table}.add-p{grid-area:add}
+#profile .card{margin:0!important}
+@media(min-width:1000px){.lad-grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:'table prof' 'table add';grid-template-rows:auto 1fr;align-items:start}}
+@media(max-width:480px){th,td{padding:10px 6px}.hide-s{display:none}}
 </style>
-<main id="tab-players" class="hide">
-<section class="band">
-  <h2 style="font-size:32px">Ladder</h2>
-  <p class="mute" style="margin:4px 0 0">Tap a name to see their rating and recent games. “New” marks players still settling in.</p>
-  <input id="ladSearch" type="search" placeholder="Find a player" aria-label="Find a player" style="margin-top:12px;width:100%;max-width:420px">
-  <div id="profile"></div>
-  <table><thead><tr><th>#</th><th>Player</th><th class="r">Rating</th><th class="r">Games</th><th class="r">W–L</th></tr></thead><tbody id="ladder"></tbody></table>
-  <div class="panel ed" style="margin-top:24px">
-    <h3 style="font-size:22px">Add players</h3>
-    <p class="mute" style="margin:0;font-size:14px">One per line. Everyone starts at 1500. If you know a newcomer is strong (or a beginner), add a starting rating after a comma, e.g. <code>Priya Shah, 1700</code>. You can adjust anyone’s rating later from their profile, e.g. once you’ve seen an unknown newcomer play a few games.</p>
-    <textarea id="addTxt" rows="5" placeholder="Name, rating"></textarea>
-    <div><button class="pri" data-act="addPlayers">Add players</button></div>
+<main id="tab-players" class="wrap sec hide">
+  <div class="sec-h"><h2>Ladder</h2><span class="mute small">Tap a name for rating and recent games</span></div>
+  <div class="srch" style="max-width:420px;margin-bottom:12px"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="ladSearch" type="search" placeholder="Find a player" aria-label="Find a player"></div>
+  <div class="lad-grid">
+    <div class="card ladder-wrap"><table><thead><tr><th>#</th><th>Player</th><th class="r">Rating</th><th class="r">Games</th><th class="r">W–L</th></tr></thead><tbody id="ladder"></tbody></table></div>
+    <div id="profile"></div>
+      <div class="card panel ed add-p">
+        <h3>Add players</h3>
+        <p class="mute small" style="margin:0">One per line. Everyone starts at 1500. For a newcomer you know is strong (or a beginner), add a starting rating after a comma, e.g. <code>Priya Shah, 1700</code>. You can adjust anyone’s rating later from their profile.</p>
+        <label class="sr" for="addTxt">Names to add</label>
+        <textarea id="addTxt" rows="5" placeholder="Name, rating"></textarea>
+        <div><button class="pri" data-act="addPlayers">Add players</button></div>
+      </div>
   </div>
-</section>
 </main>
 
 <style>
-.gl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-.gl li{background:var(--card);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.gl .sc2{font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
-.gl .d{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.gl{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.gl li{padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.gl .sc2{font:700 24px "Barlow Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gl .d{grid-column:1/-1;font-size:14px;color:var(--ink-2)}
 </style>
-<main id="tab-history" class="hide">
-<section class="band">
-  <h2 style="font-size:32px">Results</h2>
-  <p class="mute" style="margin:4px 0 0">Winners first in each line, with each player’s rating change.</p>
+<main id="tab-history" class="wrap sec hide">
+  <div class="sec-h"><h2>Results</h2><span class="mute small">Winners first, with each player’s rating change</span></div>
   <ul class="gl" id="games"></ul>
-</section>
 </main>
 
 <style>
-fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 16px;display:grid;gap:10px}
+.setup{display:grid;gap:16px;max-width:780px}
+fieldset{margin:0;padding:16px;display:grid;gap:10px}
 legend{font:700 20px "Barlow Condensed",sans-serif;padding:0 6px}
-label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;cursor:pointer}
-label.opt input{min-height:auto;margin-top:5px;width:20px;height:20px}
-.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer;background:var(--card)}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);font-weight:600;cursor:pointer;background:var(--surface)}
+.danger-zone{border-color:light-dark(#FCA5A5,#7F1D1D)}
+@media(max-width:480px){.kv{grid-template-columns:1fr}}
 </style>
-<main id="tab-setup" class="hide">
-<section class="band" style="max-width:760px">
-  <h2 style="font-size:32px;margin-bottom:14px">Setup</h2>
-  <fieldset><legend>Game picking</legend>
-    <p class="mute" style="margin:0;font-size:14px">The person who has waited longest always gets the next game. Their three court-mates are chosen from this many people behind them in the queue, for the closest levels. Looking further means fairer games; people at the back may occasionally be picked ahead of people in the middle.</p>
+<main id="tab-setup" class="wrap sec hide">
+  <h2 style="margin-bottom:12px">Setup</h2>
+  <div class="setup">
+  <fieldset class="card"><legend>Game picking</legend>
+    <p class="mute small" style="margin:0">The person who has waited longest always gets the next game. Their three court-mates are chosen from this many people behind them in the queue, for the closest levels. Looking further means fairer games; people at the back may occasionally be picked ahead of people in the middle.</p>
     <div class="kv"><label for="depth">Look at the next … players</label><input id="depth" type="number" min="3" max="20"></div>
     <div class="row"><button data-act="depth" data-v="3">3 · strict queue</button><button data-act="depth" data-v="7">7 · balanced</button><button data-act="depth" data-v="14">14 · fairest (recommended)</button></div>
-    <div class="kv" style="margin-top:6px"><label for="maxGap">Most ladder places apart on one court <span class="mute" style="font-size:14px">(0 = no limit)</span></label><input id="maxGap" type="number" min="0" max="200"></div>
-    <p class="mute" style="margin:0;font-size:14px">With 35, someone ranked 10th won’t share a court with anyone ranked below 45th. If nobody close enough is waiting, a player may be passed over for up to two courts, then plays the closest game available.</p>
-    <p class="mute" style="margin:0;font-size:14px">Repeats are avoided automatically: the same partners within a session are strongly avoided, and facing the same opponents again is discouraged.</p>
+    <div class="kv" style="margin-top:6px"><label for="maxGap">Most ladder places apart on one court <span class="mute small">(0 = no limit)</span></label><input id="maxGap" type="number" min="0" max="200"></div>
+    <p class="mute small" style="margin:0">With 35, someone ranked 10th won’t share a court with anyone ranked below 45th. If nobody close enough is waiting, a player may be passed over for up to two courts, then plays the closest game available.</p>
+    <p class="mute small" style="margin:0">Repeats are avoided automatically: the same partners within a session are strongly avoided, and facing the same opponents again is discouraged.</p>
   </fieldset>
-  <fieldset><legend>Rating</legend>
+  <fieldset class="card"><legend>Rating</legend>
     <div class="kv"><label for="kStd">Rating swing (K) for regulars</label><input id="kStd" type="number" min="4" max="80"></div>
     <div class="kv"><label for="kNew">Rating swing for new players</label><input id="kNew" type="number" min="4" max="120"></div>
     <div class="kv"><label for="nNew">Games before a player counts as settled</label><input id="nNew" type="number" min="0" max="50"></div>
-    <p class="mute" style="margin:0;font-size:14px">Wins always gain and losses always lose. The size of the change grows with the margin (21–8 moves more than 21–19) and shrinks when the favourite wins as expected. Team strength is the average of the two partners.</p>
+    <p class="mute small" style="margin:0">Wins always gain and losses always lose. The size of the change grows with the margin (21–8 moves more than 21–19) and shrinks when the favourite wins as expected. Team strength is the average of the two partners.</p>
   </fieldset>
-  <fieldset><legend>Backup</legend>
-    <p class="mute" style="margin:0;font-size:14px">Download a copy of everything (players, ratings, results) every few weeks. To restore, load a backup file and confirm.</p>
+  <fieldset class="card"><legend>Backup</legend>
+    <p class="mute small" style="margin:0">A backup is also saved automatically every day. To restore one, load the file and confirm.</p>
+    <label class="sr" for="bk">Backup text</label>
     <textarea id="bk" rows="3" placeholder="Or paste a backup here"></textarea>
     <div class="row"><button data-act="dlBk">Download backup file</button><button data-act="copyBk">Copy backup</button><label class="filebtn">Load backup file<input type="file" id="bkFile" accept=".json,application/json" style="display:none"></label><button data-act="restoreBk" data-confirm class="dang">Restore backup</button></div>
   </fieldset>
-  <fieldset><legend>Start again</legend>
-    <p class="mute" style="margin:0;font-size:14px">Download a backup first. Neither of these can be undone.</p>
+  <fieldset class="card danger-zone"><legend>Start again</legend>
+    <p class="mute small" style="margin:0">Download a backup first. Neither of these can be undone.</p>
     <div><button data-act="resetRatings" data-confirm>Reset ratings, keep players</button></div>
-    <p class="mute" style="margin:0;font-size:14px">Sets everyone back to 1500 with no games played, and clears all results.</p>
-    <div class="row" style="margin-top:8px"><input id="wipeTxt" placeholder="Type DELETE" aria-label="Type DELETE to confirm" autocomplete="off" style="width:160px"><button class="dang" data-act="wipe">Delete all players and results</button></div>
-    <p class="mute" style="margin:0;font-size:14px">Removes every player, rating, result and the current session, leaving a blank club.</p>
+    <p class="mute small" style="margin:0">Sets everyone back to 1500 with no games played, and clears all results.</p>
+    <div class="row" style="margin-top:8px"><input id="wipeTxt" placeholder="Type DELETE" aria-label="Type DELETE to confirm" autocomplete="off" style="width:170px"><button class="dang" data-act="wipe">Delete all players and results</button></div>
+    <p class="mute small" style="margin:0">Removes every player, rating, result and the current session, leaving a blank club.</p>
   </fieldset>
-</section>
+  </div>
 </main>
 
 <style>
-#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#0c1b2a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:20}
-#toast.on{opacity:1}
+footer{color:var(--ink-2);font-size:14px;text-align:center;padding:24px 16px 28px}
+footer a{color:var(--primary-ink);font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r-md);font-weight:600;opacity:0;transition:opacity var(--t-med) var(--ease),transform var(--t-med) var(--ease);pointer-events:none;width:max-content;max-width:min(92vw,520px);z-index:30;box-shadow:0 8px 24px rgb(0 0 0/.2)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:767px){#toast{bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom))}}
 </style>
-<div id="toast" role="status"></div>
+<footer>Made by Luke Smart · Questions or suggestions: <a href="mailto:smartlj@icloud.com">smartlj@icloud.com</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <!-- Database library: this site's own copy first (supabase.js beside this page), the public CDN as a fallback -->
 <script src="supabase.js"></script>
@@ -384,8 +507,8 @@ function undo(id){const g=games.find(x=>x.id===id);if(!g)return;const cur=g.t>=S
 function render(){
   if(!canEdit&&tab==='setup')tab='session';
   document.body.classList.toggle('ro',!canEdit);
-  $('#authBtn').textContent=LOCAL?'':canEdit?'Sign out':'Organiser sign in';$('#authBtn').classList.toggle('hide',LOCAL);
-  const ae=document.activeElement,keep=ae&&ae.classList&&ae.classList.contains('sc')?[ae.dataset.c,ae.dataset.s]:null;
+  $('#authLbl').textContent=canEdit?'Sign out':'Organiser sign in';$('#authIc').setAttribute('href',canEdit?'#i-out':'#i-in');$('#authBtn').setAttribute('aria-label',canEdit?'Sign out':'Organiser sign in');$('#authBtn').classList.toggle('hide',LOCAL);
+  const ae=document.activeElement,keep=ae&&ae.classList&&ae.classList.contains('sc')?[ae.dataset.c,ae.dataset.s]:null,keepQ=!!(ae&&ae.classList&&ae.classList.contains('swq'));
   const ps=Object.values(S.players),oc=onCourt(),q=queue();
   $('#sPresent').textContent=ps.filter(p=>p.present).length;$('#sPlaying').textContent=oc.size;$('#sWaiting').textContent=q.length;
   $('#nCourts').textContent=S.courts.length;
@@ -396,25 +519,39 @@ function render(){
   if(tab==='history')renderGames();
   if(tab==='setup')renderSetup();
   if(keep){const el=document.querySelector(`.sc[data-c="${keep[0]}"][data-s="${keep[1]}"]`);if(el)el.focus()}
+  if(keepQ){const el=document.querySelector('.swq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}
 }
-const chip=(ci,id)=>outSel&&outSel.c===ci&&outSel.id===id
-  ?`<div class="chip out"><span>Replace ${esc(nm(id))} with</span><select class="pick" data-c="${ci}" aria-label="Replacement player"><option value="">Best fit (automatic)</option>${queue().map(x=>`<option value="${esc(x)}"${outSel.pick===x?' selected':''}>${esc(nm(x))} · ${Math.round(R(x))}</option>`).join('')}${Object.keys(S.players).filter(x=>P(x).present&&P(x).paused).map(x=>`<option value="${esc(x)}"${outSel.pick===x?' selected':''}>${esc(nm(x))} · ${Math.round(R(x))} (resting)</option>`).join('')}</select><span class="ob"><button class="sw" data-act="outSwap" data-c="${ci}" data-id="${esc(id)}">Swap in</button><button data-act="outCancel" aria-label="Keep ${esc(nm(id))} on court">✕</button></span><span class="mute2">${esc(nm(id))} goes to the front of the queue.</span></div>`
-  :`<div class="chip"><span>${esc(nm(id))}<small>${Math.round(R(id))}</small></span>${canEdit?`<button data-act="swap" data-c="${ci}" data-id="${esc(id)}" aria-label="Replace ${esc(nm(id))}" title="Replace player">⇄</button>`:''}</div>`;
-function scoreBox(i,s,d){return canEdit?`<input class="sc" inputmode="numeric" pattern="[0-9]*" aria-label="Court ${i+1} ${s==='a'?'top':'bottom'} pair score" data-c="${i}" data-s="${s}" value="${esc(d[s]??'')}">`:''}
+const isOut=(ci,id)=>!!(outSel&&outSel.c===ci&&outSel.id===id);
+const chip=(ci,id)=>`<div class="chip${isOut(ci,id)?' sel':''}"><span>${esc(nm(id))}<small>${Math.round(R(id))}</small></span>${canEdit?`<button data-act="swap" data-c="${ci}" data-id="${esc(id)}" aria-label="Replace ${esc(nm(id))}" aria-expanded="${isOut(ci,id)}"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>`:''}</div>`;
+/* Replacement picker: best fit first, then everyone waiting (queue order) and resting, filtered by the search box. */
+function swapOpts(){const q=(outSel.q||'').trim().toLowerCase(),tick='<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>';
+  const list=[...queue().map((x,i)=>[x,'Waiting · #'+(i+1)]),...Object.keys(S.players).filter(x=>P(x).present&&P(x).paused).map(x=>[x,'Resting'])];
+  const f=list.filter(([x])=>!q||nm(x).toLowerCase().includes(q));
+  return `<li><button class="opt" role="option" data-act="pickRep" data-id="" aria-selected="${!outSel.pick}"><span class="who">Best fit (automatic)<small>Closest level from the front of the queue</small></span>${tick}</button></li>`
+    +(f.map(([x,t])=>`<li><button class="opt" role="option" data-act="pickRep" data-id="${esc(x)}" aria-selected="${outSel.pick===x}"><span class="who">${esc(nm(x))}<small>${Math.round(R(x))} · ${t}</small></span>${tick}</button></li>`).join('')
+      ||`<li class="mute small" style="padding:8px 4px">${list.length?'No one matches “'+esc(outSel.q.trim())+'”.':'Nobody is waiting or resting.'}</li>`)}
+function swapPanel(ci){const id=outSel.id;
+  return `<div class="swp" role="group" aria-label="Replace ${esc(nm(id))}"><div class="swp-h"><b>Replace ${esc(nm(id))}</b><button class="ghost" data-act="outCancel" aria-label="Keep ${esc(nm(id))} on court" style="width:44px;padding:0"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="swq" type="search" placeholder="Search waiting players" aria-label="Search for a replacement" value="${esc(outSel.q||'')}" autocomplete="off" enterkeyhint="search"></div>
+  <ul class="opts" role="listbox" aria-label="Replacement" id="swOpts">${swapOpts()}</ul>
+  <div class="swp-f"><button class="pri" data-act="outSwap" data-c="${ci}" data-id="${esc(id)}"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg>Swap in</button></div>
+  <p class="note">${esc(nm(id))} goes to the front of the queue. Picking a name keeps the teams as they are; best fit may rebalance them.</p></div>`}
+function scoreBox(i,s,d){return canEdit?`<input class="sc" inputmode="numeric" pattern="[0-9]*" aria-label="Court ${i+1} ${s==='a'?'top':'bottom'} pair score" data-c="${i}" data-s="${s}" placeholder="–" value="${esc(d[s]??'')}">`:''}
 function renderCourts(){
+  if(outSel){const c=S.courts[outSel.c];if(!c||![...c.a,...c.b].includes(outSel.id))outSel=null}
   $('#courts').innerHTML=S.courts.map((c,i)=>{
-    if(!c)return `<div class="court"><div class="ch"><h3>Court ${i+1}</h3><span class="mute">free</span></div><div class="mat empty">Empty court</div></div>`;
+    if(!c)return `<div class="court card"><div class="ch"><h3>Court ${i+1}</h3><span class="badge">Free</span></div><div class="mat empty">Empty court</div></div>`;
     const e=Math.round(expA(avg(c.a),avg(c.b))*100),d=getDraft(i);
-    return `<div class="court"><div class="ch"><h3>Court ${i+1}</h3><span class="mute" data-since="${c.t}">${mins(c.t)} min</span></div>
+    return `<div class="court card"><div class="ch"><h3>Court ${i+1}</h3><span class="badge" data-since="${c.t}">${mins(c.t)} min</span></div>
     <div class="mat"><div class="half"><div class="names">${c.a.map(x=>chip(i,x)).join('')}</div>${scoreBox(i,'a',d)}</div>
     <div class="net"><span>${e}% · ${100-e}%</span></div>
     <div class="half"><div class="names">${c.b.map(x=>chip(i,x)).join('')}</div>${scoreBox(i,'b',d)}</div></div>
-    ${canEdit?`<div class="cf"><button class="pri" data-act="finish" data-c="${i}">Record result</button><button data-act="cancel" data-c="${i}" data-confirm>Cancel</button></div>`:''}</div>`}).join('')}
+    ${outSel&&outSel.c===i&&canEdit?swapPanel(i):''}${canEdit?`<div class="cf"><button class="pri" data-act="finish" data-c="${i}">Record result</button><button data-act="cancel" data-c="${i}" data-confirm>Cancel</button></div>`:''}</div>`}).join('')}
 function renderQueue(q){
   $('#queue').innerHTML=q.length?q.map((id,i)=>{const p=P(id);return `<li><span class="pos">${i+1}</span><span class="n">${esc(p.name)}<span class="m">${Math.round(p.r)} · ${p.sg} played · <span data-since="${p.lastFree}">${mins(p.lastFree)} min</span></span></span>${canEdit?`<button data-act="rest" data-id="${esc(id)}">Rest</button><button data-act="leave" data-id="${esc(id)}" data-confirm>Left</button>`:''}</li>`}).join('')
     :`<li class="mute" style="padding:12px">${Object.keys(S.players).length?'No one waiting right now.':'No players yet.'}</li>`;
   const r=Object.keys(S.players).filter(id=>P(id).present&&P(id).paused);
-  $('#resting').innerHTML=r.length?`<h3 style="font-size:20px;margin-top:18px">Resting</h3><ol class="q">${r.map(id=>`<li><span class="n">${esc(nm(id))}</span>${canEdit?`<button data-act="back" data-id="${esc(id)}">Back in</button><button data-act="leave" data-id="${esc(id)}" data-confirm>Left</button>`:''}</li>`).join('')}</ol>`:''}
+  $('#resting').innerHTML=r.length?`<h3 style="margin:8px 0">Resting</h3><ol class="q">${r.map(id=>`<li><span class="n">${esc(nm(id))}</span>${canEdit?`<button data-act="back" data-id="${esc(id)}">Back in</button><button data-act="leave" data-id="${esc(id)}" data-confirm>Left</button>`:''}</li>`).join('')}</ol>`:''}
 function renderCheckin(){const f=$('#ciSearch').value.trim().toLowerCase();
   const ids=Object.keys(S.players).filter(id=>!f||P(id).name.toLowerCase().includes(f)).sort((a,b)=>P(a).name.localeCompare(P(b).name));
   $('#checkin').innerHTML=ids.map(id=>`<button class="pc" data-act="toggle" data-id="${esc(id)}" aria-pressed="${!!P(id).present}">${esc(P(id).name)}</button>`).join('')||'<span class="mute">No matching players. Add them in the Ladder tab.</span>'}
@@ -428,7 +565,7 @@ function renderLadder(){
   const rk=all.indexOf(selId)+1,mine=games.filter(g=>g.d&&selId in g.d).slice(0,12);
   const line=g=>{const won=g.w.includes(selId),mate=(won?g.w:g.l).find(x=>x!==selId),opp=won?g.l:g.w,v=g.d[selId]||0;
     return `<li><span>${won?'Won':'Lost'} ${won?g.ws+'–'+g.ls:g.ls+'–'+g.ws} with ${esc(nm(mate))} v ${esc(opp.map(nm).join(' & '))}</span><span class="${v>=0?'up':'dn'}" style="white-space:nowrap">${v>=0?'+':''}${v.toFixed(1)}</span></li>`};
-  $('#profile').innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${esc(p.name)}</h3><button data-act="closeView">Close</button></div>
+  $('#profile').innerHTML=`<div class="card panel" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${esc(p.name)}</h3><button data-act="closeView">Close</button></div>
     <div class="big"><div><b>${Math.round(p.r)}</b>rating</div><div><b>${rk}</b>of ${all.length}</div><div><b>${p.w}–${p.l}</b>won–lost</div><div><b>${p.g?Math.round(p.w/p.g*100):0}%</b>win rate</div></div>
     <ul class="mini">${mine.map(line).join('')||'<li class="mute">No games yet.</li>'}</ul>
     ${canEdit?`<div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px"><div class="kv"><label for="eName">Name</label><input id="eName" value="${esc(p.name)}"></div>
@@ -436,7 +573,7 @@ function renderLadder(){
     <div class="row"><button class="pri" data-act="saveEdit">Save changes</button><button class="dang" data-act="delP" data-confirm>Delete player</button></div></div>`:''}</div>`}
 function renderGames(){
   $('#games').innerHTML=games.length?games.slice(0,200).map(g=>{const t=new Date(g.t);const dd=[...g.w,...g.l].map(id=>{const v=(g.d&&g.d[id])||0;return `${esc(nm(id))} <span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(1)}</span>`}).join(' · ');
-    return `<li><span><b>${esc(g.wn.join(' & '))}</b> beat ${esc(g.ln.join(' & '))}</span><span class="sc2">${g.ws}–${g.ls}</span><span class="d">Court ${g.court} · ${t.toLocaleDateString('en-GB')} ${t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}<br>${dd}</span>${canEdit?`<button data-act="undo" data-id="${esc(g.id)}" data-confirm style="grid-column:1/-1;justify-self:start">Undo</button>`:''}</li>`}).join('')
+    return `<li class="card"><span><b>${esc(g.wn.join(' & '))}</b> beat ${esc(g.ln.join(' & '))}</span><span class="sc2">${g.ws}–${g.ls}</span><span class="d">Court ${g.court} · ${t.toLocaleDateString('en-GB')} ${t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}<br>${dd}</span>${canEdit?`<button data-act="undo" data-id="${esc(g.id)}" data-confirm style="grid-column:1/-1;justify-self:start">Undo</button>`:''}</li>`}).join('')
     :'<li class="mute">No games recorded yet.</li>'}
 function renderSetup(){$('#depth').value=depthOf();$('#maxGap').value=gapOf();$('#kStd').value=S.settings.k;$('#kNew').value=S.settings.kNew;$('#nNew').value=S.settings.newGames}
 
@@ -449,7 +586,8 @@ const acts={
   fill,
   finish:b=>finish(+b.dataset.c),
   cancel:b=>{S.courts[+b.dataset.c]=null;delete draft[+b.dataset.c];commit()},
-  swap:b=>{outSel={c:+b.dataset.c,id:b.dataset.id};render()},
+  swap:b=>{const c=+b.dataset.c,id=b.dataset.id;outSel=isOut(c,id)?null:{c,id,q:'',pick:null};render()},
+  pickRep:b=>{if(!outSel)return;outSel.pick=b.dataset.id||null;const l=$('#swOpts');if(l)l.innerHTML=swapOpts()},
   outSwap:b=>swapOut(+b.dataset.c,b.dataset.id,'queue'),
   outLeft:b=>swapOut(+b.dataset.c,b.dataset.id,'left'),
   outRest:b=>swapOut(+b.dataset.c,b.dataset.id,'rest'),
@@ -491,6 +629,7 @@ document.addEventListener('click',e=>{
   const f=acts[b.dataset.act];if(f)f(b)});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.classList.contains('sc')){const c=+t.dataset.c,ct=S.courts[c];if(!ct)return;if(!draft[c]||draft[c].t!==ct.t)draft[c]={t:ct.t};t.value=t.value.replace(/\D/g,'').slice(0,2);draft[c][t.dataset.s]=t.value}
+  else if(t.classList.contains('swq')){if(outSel){outSel.q=t.value;const l=$('#swOpts');if(l)l.innerHTML=swapOpts()}}
   else if(t.id==='ciSearch')renderCheckin();
   else if(t.id==='ladSearch')renderLadder()});
 document.addEventListener('change',e=>{const t=e.target;
