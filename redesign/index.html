@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" data-look="court">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Smart Badminton">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<title>Smart Badminton</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F97316'/%3E%3Cpath d='M12 9h40L38.5 38h-13z' fill='%230F172A'/%3E%3Ccircle cx='32' cy='47' r='9' fill='%230F172A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Outfit:wght@500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Smart Badminton: clean redesign. One structure, three looks chosen by <html data-look>:
+   court (Swiss minimal, recommended) · bento (soft tiles) · scoreboard (dark-first, bold numerals).
+   Light/dark follow the device setting. Semantic tokens only. */
+:root{
+  color-scheme:light dark;
+  --font-b:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-h:var(--font-b);--h-weight:650;--h-track:-.01em;
+  --bg:light-dark(#FAFAF9,#0C0C0D);
+  --surface:light-dark(#FFFFFF,#161618);
+  --surface-2:light-dark(#F4F4F2,#1F1F22);
+  --ink:light-dark(#111113,#F4F4F5);
+  --ink-2:light-dark(#5E5E66,#A1A1AA);
+  --line:light-dark(#E6E5E2,#2A2A2E);
+  --primary:light-dark(#111113,#F4F4F5);
+  --on-primary:light-dark(#FFFFFF,#111113);
+  --accent:light-dark(#0B7A47,#4ADE80);
+  --accent-soft:light-dark(#E6F4EC,#123222);
+  --win:light-dark(#0B7A47,#4ADE80);
+  --loss:light-dark(#C0262D,#F87171);
+  --on-win:light-dark(#FFFFFF,#052E16);
+  --mat:light-dark(#EEF5F0,#122019);
+  --mat-line:light-dark(#BFD9C8,#2C4A39);
+  --mat-ink:var(--ink);
+  --ring:light-dark(#0B7A47,#4ADE80);
+  --r-sm:8px;--r-md:10px;--r-lg:14px;
+  --card-b:1px solid var(--line);--sh:none;
+  --t-fast:140ms;--ease:cubic-bezier(.2,.7,.2,1);
+  --nav-h:64px;
+}
+[data-look=bento]{
+  --font-h:Outfit,var(--font-b);--h-weight:600;--h-track:-.02em;
+  --bg:light-dark(#F1F1F4,#0A0A0B);
+  --surface-2:light-dark(#F5F5F8,#1C1C20);
+  --line:light-dark(#E4E4EA,#26262B);
+  --primary:light-dark(#2453D6,#7EA2FF);--on-primary:light-dark(#FFFFFF,#0A1330);
+  --accent:light-dark(#2453D6,#7EA2FF);--accent-soft:light-dark(#E8EEFF,#17203D);--ring:var(--accent);
+  --mat:light-dark(#EAF6EF,#13221A);--mat-line:light-dark(#CFE8DA,#25402F);
+  --r-sm:12px;--r-md:16px;--r-lg:22px;
+  --card-b:0;--sh:light-dark(0 1px 2px rgb(16 16 24/.04),0 0 0 1px rgb(255 255 255/.04)),light-dark(0 8px 24px rgb(16 16 24/.06),0 0 #0000);
+}
+[data-look=scoreboard]{
+  color-scheme:dark;
+  --font-h:"Barlow Condensed",var(--font-b);--h-weight:700;--h-track:.01em;
+  --bg:#09090B;--surface:#131316;--surface-2:#1B1B1F;--ink:#FAFAFA;--ink-2:#A1A1AA;--line:#27272A;
+  --primary:#D4F84A;--on-primary:#0A0A0A;--accent:#D4F84A;--accent-soft:#272E10;--ring:#D4F84A;
+  --win:#4ADE80;--loss:#F87171;--on-win:#052E16;
+  --mat:#0E1A13;--mat-line:#2F5A3F;
+  --r-sm:6px;--r-md:8px;--r-lg:10px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-b);overflow-x:clip;font-feature-settings:"cv11","ss01"}
+h1,h2,h3{font-family:var(--font-h);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:22px}h3{font-size:17px}
+[data-look=scoreboard] h2{font-size:28px;text-transform:uppercase}[data-look=scoreboard] h3{font-size:20px;text-transform:uppercase}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+@media(hover:hover){button:hover{border-color:var(--ink-2)}}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.pri{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+@media(hover:hover){.pri:hover{border-color:var(--primary);filter:brightness(1.12)}}
+.ghost{background:transparent;border-color:transparent}
+.dang{color:var(--loss)}
+input,textarea,select{font-size:16px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mute{color:var(--ink-2)}.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hide{display:none!important}.ro .ed{display:none!important}
+.card{background:var(--surface);border:var(--card-b);border-radius:var(--r-lg);box-shadow:var(--sh)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.sec{padding-block:20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num,.kpi b,.badge,.sc,.pos,.rk,td.r,.big b,.sc2{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top-in{display:flex;align-items:center;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;flex:none}
+.brand h1{font-size:16px;font-weight:600;letter-spacing:0;font-family:var(--font-b);text-transform:none}
+#authBtn{flex:none;font-size:15px}
+.kpis{display:flex;align-items:center;gap:20px;padding-block:0 12px;flex-wrap:wrap}
+.kpi{display:flex;align-items:baseline;gap:6px}
+.kpi b{font:var(--h-weight) 22px/1 var(--font-h)}
+.kpi span{font-size:14px;color:var(--ink-2)}
+.kpi.hl b{color:var(--accent)}
+#status{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#status i{width:8px;height:8px;border-radius:50%;background:var(--ink-2);flex:none}
+#status.on i{background:var(--win);box-shadow:0 0 0 3px color-mix(in srgb,var(--win) 22%,transparent)}
+body:not(.t-session) .kpis{display:none}
+@media(max-width:560px){.kpis{gap:14px}#status{flex-basis:100%;margin-left:0}#authBtn .lbl{display:none}#authBtn{width:44px;padding:0}}
+[data-look=bento] .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+[data-look=bento] .kpi{flex-direction:column;gap:2px;background:var(--surface-2);border-radius:var(--r-md);padding:10px 14px}
+[data-look=bento] .kpi b{font-size:28px}
+[data-look=bento] .kpi.hl{background:var(--accent-soft)}
+[data-look=bento] #status{grid-column:1/-1;margin-left:0}
+[data-look=bento] .mat:not(.empty){border:0}
+[data-look=bento] .court{gap:14px}
+#signin{background:var(--surface);border-bottom:1px solid var(--line)}
+#signin form{display:grid;gap:10px;max-width:420px;padding-block:16px}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px}
+nav.tabs button{border:0;border-radius:0;background:none;color:var(--ink-2);min-height:48px;padding:0 12px;box-shadow:inset 0 -2px 0 transparent;font-weight:550;font-size:15px}
+nav.tabs button:active{transform:none}
+nav.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+[data-look=scoreboard] nav.tabs button[aria-selected=true]{box-shadow:inset 0 -2px 0 var(--accent)}
+@media(hover:hover){nav.tabs button:hover{color:var(--ink)}}
+@media(max-width:767px){
+  nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs .wrap{padding:0}
+  nav.tabs button{flex:1;flex-direction:column;gap:3px;min-height:var(--nav-h);box-shadow:none!important;font-size:12px;padding:0 4px}
+  nav.tabs button[aria-selected=true]{color:var(--ink)}
+  [data-look=scoreboard] nav.tabs button[aria-selected=true]{color:var(--accent)}
+  nav.tabs button[aria-selected=true] .ic{stroke-width:2.3}
+  body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+}
+@media(min-width:768px){nav.tabs .ic{display:none}}
+
+/* session layout + jump links (phones/small tablets, organisers) */
+.session{display:grid;gap:24px}
+@media(min-width:1100px){.session{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.side{position:sticky;top:64px}.jump{display:none!important}}
+.jump{display:flex;gap:6px;margin:-4px 0 14px;overflow-x:auto;scrollbar-width:none}
+.jump a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:550}
+#hCourts,#hNext,#hCheck{scroll-margin-top:64px}
+.step{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}
+.step button{border:0;width:44px;padding:0;font-size:20px;background:none}
+.step b{min-width:2.2ch;text-align:center;font:600 17px var(--font-b);font-variant-numeric:tabular-nums}
+
+/* courts */
+.courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.court{padding:14px;display:grid;gap:12px;align-content:start}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.mat{background:var(--mat);border:1px solid var(--mat-line);border-radius:var(--r-md);color:var(--mat-ink);position:relative}
+.half{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px}
+.names{flex:1;display:grid}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;font-weight:550;transition:background-color var(--t-fast) var(--ease)}
+.chip+.chip{border-top:1px solid var(--mat-line)}
+.chip>span{overflow-wrap:anywhere;line-height:1.25;padding-block:6px}
+.chip small{font-weight:450;color:var(--ink-2);margin-left:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.chip button{min-height:44px;width:44px;padding:0;background:transparent;border:0;color:var(--ink-2)}
+@media(hover:hover){.chip button:hover{color:var(--ink)}}
+.chip.sel{background:var(--accent-soft);padding-left:8px;margin-left:-8px;border-radius:var(--r-sm)}
+.sc{width:56px;min-height:56px;text-align:center;font:var(--h-weight) 24px var(--font-h);background:var(--surface);color:var(--ink);border:1px solid var(--mat-line);padding:0;flex:none;border-radius:var(--r-sm)}
+.sc::placeholder{color:var(--ink-2);opacity:.5}
+.net{border-top:1px solid var(--mat-line);position:relative;height:0;margin:0 12px}
+.net span{position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:var(--mat);border:1px solid var(--mat-line);color:var(--ink-2);font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.mat.empty{min-height:120px;display:grid;place-items:center;background:transparent;border-style:dashed;border-color:var(--line);color:var(--ink-2);font-size:15px;font-weight:500}
+.cf{display:flex;gap:8px}.cf .pri{flex:1}.cf button:not(.pri){background:transparent}
+[data-look=scoreboard] .sc{font-size:28px}
+[data-look=scoreboard] .court .ch h3{font-size:22px}
+/* swap panel */
+.swp{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;display:grid;gap:8px;background:var(--surface-2)}
+.swp-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.swp-h b{font-weight:600}
+.srch{position:relative}
+.srch .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
+.srch input{padding-left:40px}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:232px;overflow:auto;overscroll-behavior:contain}
+.opt{width:100%;justify-content:space-between;text-align:left;min-height:48px;padding:0 12px;background:transparent;border-color:transparent}
+.opt .who{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.opt .who small{font-weight:450;color:var(--ink-2);font-size:13px}
+.opt .ic{color:var(--accent);visibility:hidden}
+.opt[aria-selected=true]{background:var(--surface);border-color:var(--line)}
+.opt[aria-selected=true] .ic{visibility:visible}
+.swp-f{display:flex;gap:8px}.swp-f .pri{flex:1}
+.swp .note{font-size:13px;color:var(--ink-2);margin:0}
+
+/* side: queue + check-in */
+.side{display:grid;gap:16px}
+.panel{padding:16px;display:grid;gap:10px}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+ol.q{list-style:none;margin:0;padding:0;display:grid}
+ol.q li{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0}
+ol.q li+li{border-top:1px solid var(--line)}
+ol.q li .n{flex:1;font-weight:550;line-height:1.25}
+ol.q li .m{display:block;font-size:13px;font-weight:450;color:var(--ink-2);font-variant-numeric:tabular-nums}
+ol.q li button{padding:0 12px;font-size:14px}
+.pos{font-size:13px;font-weight:600;color:var(--ink-2);width:24px;height:24px;border-radius:999px;display:grid;place-items:center;flex:none}
+ol.q li:first-child .pos{background:var(--primary);color:var(--on-primary)}
+#resting h3{font-size:15px;color:var(--ink-2);font-weight:600}
+.grid{display:flex;flex-wrap:wrap;gap:6px;max-height:420px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.pc{min-height:44px;border-radius:999px;padding:0 14px;font-weight:500;background:var(--surface)}
+.pc[aria-pressed=true]{background:var(--win);border-color:var(--win);color:var(--on-win)}
+
+/* ladder */
+.ladder-wrap{overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--ink-2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer;transition:background-color var(--t-fast) var(--ease)}
+@media(hover:hover){tbody tr:hover{background:var(--surface-2)}}
+tbody tr:focus-visible{outline-offset:-2px}
+tbody tr[aria-current=true]{background:var(--accent-soft)}
+.rk{font-weight:600;color:var(--ink-2);width:3ch}
+tbody tr:nth-child(-n+3) .rk{color:var(--accent)}
+.prov{font-size:11px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 8px;margin-left:8px;font-weight:600;vertical-align:1px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.big div{font-size:13px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px}
+.big b{display:block;font:var(--h-weight) 26px/1.1 var(--font-h);color:var(--ink)}
+.mini{list-style:none;padding:0;margin:0;display:grid;font-size:15px}
+.mini li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.up{color:var(--win);font-weight:600}.dn{color:var(--loss);font-weight:600}
+.lad-grid{display:grid;gap:16px;grid-template-areas:'prof' 'table' 'add'}
+#profile:empty{display:none}#profile{grid-area:prof;scroll-margin-top:72px}.ladder-wrap{grid-area:table}.add-p{grid-area:add}
+#profile .card{margin:0!important}
+@media(min-width:1000px){.lad-grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:'table prof' 'table add';grid-template-rows:auto 1fr;align-items:start}}
+@media(max-width:480px){th,td{padding:11px 8px}}
+
+/* results */
+.gl{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.gl li{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.gl .sc2{font:var(--h-weight) 22px var(--font-h);white-space:nowrap}
+.gl .d{grid-column:1/-1;font-size:13px;color:var(--ink-2);line-height:1.6}
+
+/* setup */
+.setup{display:grid;gap:16px;max-width:780px}
+fieldset{margin:0;padding:16px;display:grid;gap:10px}
+legend{font:var(--h-weight) 17px var(--font-h);padding:0 6px}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);font-weight:550;cursor:pointer;background:var(--surface)}
+.danger-zone{border:1px solid color-mix(in srgb,var(--loss) 40%,var(--line))}
+@media(max-width:480px){.kv{grid-template-columns:1fr}}
+
+footer{color:var(--ink-2);font-size:13px;text-align:center;padding:28px 16px 32px}
+footer a{color:var(--ink);font-weight:550}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r-md);font-weight:550;opacity:0;transition:opacity 200ms var(--ease),transform 200ms var(--ease);pointer-events:none;width:max-content;max-width:min(92vw,520px);z-index:30;box-shadow:0 8px 24px rgb(0 0 0/.18)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:767px){#toast{bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom))}}
+/* reduced motion: keep state changes, drop movement */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,background-color,border-color,color!important;animation:none!important}button:active{transform:none}#toast{transform:translate(-50%,0)}}
+</style>
+</head>
+<body class="ro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-courts" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-ladder" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 10l-4.6 3.6L17 20l-5-3.4L7 20l1.6-6.4L4 10l5.8-1.4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M5 3h14l-4.6 10.4H9.6z"/><circle cx="12" cy="17.6" r="3.4"/></svg></span><h1>Smart Badminton</h1></div>
+      <button id="authBtn" data-act="auth" class="ghost" aria-label="Organiser sign in"><svg class="ic" aria-hidden="true"><use id="authIc" href="#i-in"/></svg><span class="lbl" id="authLbl">Organiser sign in</span></button>
+    </div>
+    <div class="kpis" aria-label="Session summary">
+      <div class="kpi"><b id="sPresent">0</b><span>here</span></div>
+      <div class="kpi hl"><b id="sPlaying">0</b><span>on court</span></div>
+      <div class="kpi"><b id="sWaiting">0</b><span>waiting</span></div>
+      <span id="status" role="status"><i></i><span>Connecting…</span></span>
+    </div>
+  </div>
+</header>
+<div id="signin" class="hide">
+  <form id="siForm" class="wrap">
+    <h2 style="font-size:17px">Organiser sign in</h2>
+    <label class="small mute" for="siEmail">Email</label>
+    <input id="siEmail" type="email" autocomplete="username" required>
+    <label class="small mute" for="siPass">Password</label>
+    <input id="siPass" type="password" autocomplete="current-password" required>
+    <div class="row"><button class="pri" type="submit">Sign in</button><button type="button" data-act="auth">Cancel</button></div>
+    <p class="mute small" style="margin:0">Players don’t need to sign in: the ladder, courts and results are visible to everyone with the link.</p>
+  </form>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <div class="wrap">
+    <button data-tab="session" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-courts"/></svg>Session</button>
+    <button data-tab="players" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-ladder"/></svg>Ladder</button>
+    <button data-tab="history" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Results</button>
+    <button data-tab="setup" role="tab" aria-selected="false" class="ed"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Setup</button>
+  </div>
+</nav>
+
+<main id="tab-session" class="wrap sec">
+<nav class="jump" aria-label="Jump to"><a href="#hCourts">Courts</a><a href="#hNext">Up next</a><a class="ed" href="#hCheck">Check in</a></nav>
+<div class="session">
+  <section aria-labelledby="hCourts">
+    <div class="sec-h">
+      <h2 id="hCourts">Courts</h2>
+      <div class="row ed">
+        <div class="step" aria-label="Number of courts"><button data-act="courts-" aria-label="Fewer courts">−</button><b id="nCourts">6</b><button data-act="courts+" aria-label="More courts">+</button></div>
+        <button class="pri" data-act="fill"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Fill empty courts</button>
+      </div>
+    </div>
+    <div id="courts" class="courts"></div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel" aria-labelledby="hNext">
+      <div class="panel-h"><h2 id="hNext">Up next</h2><span class="mute small">Longest wait first</span></div>
+      <ol class="q" id="queue"></ol>
+      <div id="resting"></div>
+    </section>
+    <section class="card panel ed" aria-labelledby="hCheck">
+      <div class="panel-h"><h2 id="hCheck">Check in</h2><button data-act="newSession" data-confirm class="small">New session</button></div>
+      <div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="ciSearch" type="search" placeholder="Search players" aria-label="Search players to check in"></div>
+      <div class="grid" id="checkin"></div>
+    </section>
+  </aside>
+</div>
+</main>
+
+<main id="tab-players" class="wrap sec hide">
+  <div class="sec-h"><h2>Ladder</h2><span class="mute small">Tap a name for rating and recent games</span></div>
+  <div class="srch" style="max-width:420px;margin-bottom:12px"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="ladSearch" type="search" placeholder="Find a player" aria-label="Find a player"></div>
+  <div class="lad-grid">
+    <div class="card ladder-wrap"><table><thead><tr><th>#</th><th>Player</th><th class="r">Rating</th><th class="r">Games</th><th class="r">W–L</th></tr></thead><tbody id="ladder"></tbody></table></div>
+    <div id="profile"></div>
+      <div class="card panel ed add-p">
+        <h3>Add players</h3>
+        <p class="mute small" style="margin:0">One per line. Everyone starts at 1500. For a newcomer you know is strong (or a beginner), add a starting rating after a comma, e.g. <code>Priya Shah, 1700</code>. You can adjust anyone’s rating later from their profile.</p>
+        <label class="sr" for="addTxt">Names to add</label>
+        <textarea id="addTxt" rows="5" placeholder="Name, rating"></textarea>
+        <div><button class="pri" data-act="addPlayers">Add players</button></div>
+      </div>
+  </div>
+</main>
+
+<main id="tab-history" class="wrap sec hide">
+  <div class="sec-h"><h2>Results</h2><span class="mute small">Winners first, with each player’s rating change</span></div>
+  <ul class="gl" id="games"></ul>
+</main>
+
+<main id="tab-setup" class="wrap sec hide">
+  <h2 style="margin-bottom:12px">Setup</h2>
+  <div class="setup">
+  <fieldset class="card"><legend>Game picking</legend>
+    <p class="mute small" style="margin:0">The person who has waited longest always gets the next game. Their three court-mates are chosen from this many people behind them in the queue, for the closest levels. Looking further means fairer games; people at the back may occasionally be picked ahead of people in the middle.</p>
+    <div class="kv"><label for="depth">Look at the next … players</label><input id="depth" type="number" min="3" max="20"></div>
+    <div class="row"><button data-act="depth" data-v="3">3 · strict queue</button><button data-act="depth" data-v="7">7 · balanced</button><button data-act="depth" data-v="14">14 · fairest (recommended)</button></div>
+    <div class="kv" style="margin-top:6px"><label for="maxGap">Most ladder places apart on one court <span class="mute small">(0 = no limit)</span></label><input id="maxGap" type="number" min="0" max="200"></div>
+    <p class="mute small" style="margin:0">With 35, someone ranked 10th won’t share a court with anyone ranked below 45th. If nobody close enough is waiting, a player may be passed over for up to two courts, then plays the closest game available.</p>
+    <p class="mute small" style="margin:0">Repeats are avoided automatically: the same partners within a session are strongly avoided, and facing the same opponents again is discouraged.</p>
+  </fieldset>
+  <fieldset class="card"><legend>Rating</legend>
+    <div class="kv"><label for="kStd">Rating swing (K) for regulars</label><input id="kStd" type="number" min="4" max="80"></div>
+    <div class="kv"><label for="kNew">Rating swing for new players</label><input id="kNew" type="number" min="4" max="120"></div>
+    <div class="kv"><label for="nNew">Games before a player counts as settled</label><input id="nNew" type="number" min="0" max="50"></div>
+    <p class="mute small" style="margin:0">Wins always gain and losses always lose. The size of the change grows with the margin (21–8 moves more than 21–19) and shrinks when the favourite wins as expected. Team strength is the average of the two partners.</p>
+  </fieldset>
+  <fieldset class="card"><legend>Backup</legend>
+    <p class="mute small" style="margin:0">A backup is also saved automatically every day. To restore one, load the file and confirm.</p>
+    <label class="sr" for="bk">Backup text</label>
+    <textarea id="bk" rows="3" placeholder="Or paste a backup here"></textarea>
+    <div class="row"><button data-act="dlBk">Download backup file</button><button data-act="copyBk">Copy backup</button><label class="filebtn">Load backup file<input type="file" id="bkFile" accept=".json,application/json" style="display:none"></label><button data-act="restoreBk" data-confirm class="dang">Restore backup</button></div>
+  </fieldset>
+  <fieldset class="card danger-zone"><legend>Start again</legend>
+    <p class="mute small" style="margin:0">Download a backup first. Neither of these can be undone.</p>
+    <div><button data-act="resetRatings" data-confirm>Reset ratings, keep players</button></div>
+    <p class="mute small" style="margin:0">Sets everyone back to 1500 with no games played, and clears all results.</p>
+    <div class="row" style="margin-top:8px"><input id="wipeTxt" placeholder="Type DELETE" aria-label="Type DELETE to confirm" autocomplete="off" style="width:170px"><button class="dang" data-act="wipe">Delete all players and results</button></div>
+    <p class="mute small" style="margin:0">Removes every player, rating, result and the current session, leaving a blank club.</p>
+  </fieldset>
+  </div>
+</main>
+
+<footer>Questions or suggestions: <a href="mailto:smartlj@icloud.com">smartlj@icloud.com</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Database library: this site's own copy first (supabase.js beside this page), the public CDN as a fallback -->
+<script src="../supabase.js"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"><\/script>')</script>
+<script>
+{
+/* Club database connection. These two values are public by design; data is protected by the rules in setup.sql. */
+const SB_URL='https://ooboreircxfohdhrgaeg.supabase.co';
+const SB_KEY='sb_publishable_yjw_xum4PTKscr4tM7u1VA_QC_fZcJa';
+const LOCAL=!SB_URL;
+
+/* A player counts as new (faster-moving rating) for their first few games, unless marked settled (e.g. imported regulars). */
+const isNew=p=>!p.settled&&p.g<S.settings.newGames;
+const DEF=()=>({rev:0,settings:{courts:6,mode:'balanced',k:32,kNew:64,newGames:10},players:{},courts:[null,null,null,null,null,null],pairs:{},opps:{},sessionStart:Date.now()});
+let busy=0,S=DEF(),games=[],sb=null,canEdit=LOCAL,remoteRev=0,tab='session',selId=null,outSel=null,chain=Promise.resolve(),gT=null;const draft={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=id=>S.players[id];
+const pk=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+const R=id=>P(id)?P(id).r:1500;
+const nm=id=>P(id)?P(id).name:'(removed)';
+const avg=ids=>ids.reduce((s,i)=>s+R(i),0)/ids.length;
+const expA=(ra,rb)=>1/(1+Math.pow(10,(rb-ra)/400));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mins=t=>Math.max(0,Math.round((Date.now()-t)/60000));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3000)}
+function setStatus(m,on){$('#status span').textContent=m;$('#status').classList.toggle('on',!!on)}
+function setLive(){const n=(pendingSync?1:0)+outbox.length;if(n&&!LOCAL){setStatus('No connection · changes kept on this device, will sync',false);return}setStatus(LOCAL?'Saved on this device':canEdit?'Live · organiser':'Live · view only',!LOCAL)}
+
+/* ---------- storage ---------- */
+function normalise(s){s=s||{};const o=Object.assign(DEF(),s);o.settings=Object.assign(DEF().settings,s.settings||{});o.pairs=o.pairs||{};o.opps=o.opps||{};o.players=o.players||{};o.courts=Array.isArray(o.courts)?o.courts:[];return o}
+let pendingSync=false,outbox=[],flushing=false;
+try{const c=JSON.parse(localStorage.getItem('smartbad_cache'));if(c&&c.S){S=normalise(c.S);games=c.games||[];remoteRev=c.rev||0;pendingSync=!!c.pend}}catch(e){}
+try{outbox=JSON.parse(localStorage.getItem('smartbad_outbox'))||[]}catch(e){}
+const saveOutbox=()=>{try{localStorage.setItem('smartbad_outbox',JSON.stringify(outbox))}catch(e){}};
+/* A failed request caused by the connection (not by a permission or rule) */
+const isNet=e=>!!e&&(!e.code||/fetch|network|load failed|abort|timed? ?out|offline/i.test(String(e.message||e)));
+function cache(){try{localStorage.setItem('smartbad_cache',JSON.stringify({S,games:games.slice(0,400),rev:remoteRev,pend:pendingSync}))}catch(e){}}
+function commit(){
+  if(!canEdit){toast('Sign in as an organiser to make changes');return Promise.resolve(false)}
+  S.rev=(S.rev||0)+1;cache();render();
+  if(LOCAL||!sb)return Promise.resolve(LOCAL);
+  busy++;const p=chain.then(push).finally(()=>busy--);chain=p.catch(()=>false);return p}
+/* Save the club state. If the connection is down, the change is kept on this device (and counts as done);
+   it is sent automatically when the connection returns. */
+async function push(){
+  setStatus('Saving…',true);const next=remoteRev+1;let res;
+  try{res=await sb.from('club_state').update({rev:next,data:S,updated_at:new Date().toISOString()}).eq('id',1).eq('rev',remoteRev).select('rev')}catch(e){res={error:{message:String(e)}}}
+  const {data,error}=res;
+  if(error){if(isNet(error)){pendingSync=true;cache();setLive();return true}
+    toast('Couldn’t save: '+error.message);setStatus('Save failed',false);try{await loadState(true)}catch(e){}return false}
+  if(!data||!data.length){const was=pendingSync;pendingSync=false;try{await loadState(true)}catch(e){}
+    toast(was?'Another device made changes while this one was offline. Showing the latest version; please re-check the courts.':'Another device changed things at the same moment. Please check and try again.');return false}
+  remoteRev=next;pendingSync=false;cache();setLive();return true}
+/* Results and undos wait in an outbox until they reach the database. */
+async function flushOutbox(){if(flushing||!sb)return;flushing=true;
+  while(outbox.length){const o=outbox[0];let r;
+    try{r=o.del?await sb.from('games').delete().eq('id',o.del):await sb.from('games').upsert({id:o.g.id,t:o.g.t,data:o.g})}catch(e){r={error:{message:String(e)}}}
+    if(r.error){if(isNet(r.error))break;toast((o.del?'Couldn’t remove from history: ':'Result not saved to history: ')+r.error.message)}
+    outbox.shift();saveOutbox()}
+  flushing=false;setLive()}
+function retrySync(){if(!sb||!canEdit)return;if(pendingSync&&!busy){busy++;const p=chain.then(push).finally(()=>busy--);chain=p.catch(()=>false)}if(outbox.length)flushOutbox()}
+setInterval(retrySync,10000);window.addEventListener('online',retrySync);
+/* Data-light syncing: devices listen to a tiny "club_rev" row and only fetch what changed.
+   Viewers fetch a slim copy of the state (no pairing history); games are fetched incrementally. */
+let gRev=null,gCount=0,full=false,sT=null;
+async function loadState(force){
+  const cols=canEdit?'rev,data':'rev,players:data->players,courts:data->courts,settings:data->settings,sessionStart:data->sessionStart';
+  if(!force&&!(canEdit&&!full)){const r=await sb.from('club_state').select('rev').eq('id',1).maybeSingle();if(r.error)throw r.error;if(!r.data||r.data.rev===remoteRev)return}
+  const {data,error}=await sb.from('club_state').select(cols).eq('id',1).maybeSingle();if(error)throw error;if(!data)return;
+  S=normalise(canEdit?data.data:{players:data.players,courts:data.courts,settings:data.settings,sessionStart:data.sessionStart});full=canEdit;remoteRev=data.rev;cache();render()}
+async function loadGames(){const {data,error,count}=await sb.from('games').select('data',{count:'exact'}).order('t',{ascending:false}).limit(200);
+  if(!error&&data){games=data.map(r=>r.data);gCount=count??games.length;const have=new Set(games.map(g=>g.id));outbox.forEach(o=>{if(o.g&&!have.has(o.g.id))games.unshift(o.g)});cache();render()}}
+async function loadNewGames(){if(!games.length)return loadGames();
+  const {data,error}=await sb.from('games').select('data').gt('t',games[0].t).order('t',{ascending:false});if(error)return;
+  const have=new Set(games.map(g=>g.id)),add=data.map(r=>r.data).filter(g=>!have.has(g.id));
+  if(add.length){games=add.concat(games).slice(0,400);gCount+=add.length}
+  const c=await sb.from('games').select('id',{count:'exact',head:true});
+  if(!c.error&&c.count!==gCount)return loadGames();cache();render()}
+async function saveGame(g){games.unshift(g);gCount++;cache();render();if(sb){outbox.push({g});saveOutbox();await flushOutbox()}}
+async function dropGame(id){games=games.filter(g=>g.id!==id);gCount=Math.max(0,gCount-1);cache();render();if(sb){const i=outbox.findIndex(o=>o.g&&o.g.id===id);if(i>=0)outbox.splice(i,1);else outbox.push({del:id});saveOutbox();await flushOutbox()}}
+async function clearGames(){games=[];gCount=0;cache();render();if(!sb)return true;const {error}=await sb.from('games').delete().gte('t',0);if(error){toast('Couldn’t clear results: '+error.message);return false}return true}
+async function checkAuth(){const {data}=await sb.auth.getSession();if(!data||!data.session){canEdit=false;return false}
+  let r;try{r=await sb.rpc('is_organiser')}catch(e){r={error:{message:String(e)}}}
+  /* Offline: trust this device's last confirmed organiser status, so a signed-in organiser can keep running the session. */
+  if(r.error&&isNet(r.error)){try{canEdit=localStorage.getItem('smartbad_org')==='1'}catch(e){canEdit=false}return canEdit}
+  canEdit=!r.error&&r.data===true;try{localStorage.setItem('smartbad_org',canEdit?'1':'0')}catch(e){}return canEdit}
+function onPing(n){if(!n||pendingSync)return;
+  if(n.state_rev!==remoteRev&&!busy){clearTimeout(sT);sT=setTimeout(()=>{if(!busy)loadState(true).catch(()=>{})},canEdit?250:2500)}
+  if(gRev!==null&&n.games_rev!==gRev){clearTimeout(gT);gT=setTimeout(loadNewGames,canEdit?400:2500)}
+  gRev=n.games_rev}
+/* One live connection per open page. A page hidden for over a minute (locked phone, background tab) drops it,
+   so old tabs don't count towards the connection limit; it reconnects and catches up when viewed again. */
+let ch=null,hideT=null;
+function subscribe(){if(ch)return;
+  ch=sb.channel('club').on('postgres_changes',{event:'UPDATE',schema:'public',table:'club_rev'},p=>onPing(p.new))
+    .subscribe(st=>{if(st==='SUBSCRIBED')setLive()})}
+async function refresh(){if(!sb||busy)return;subscribe();if(pendingSync||outbox.length){retrySync();return}try{const {data,error}=await sb.from('club_rev').select('state_rev,games_rev').eq('id',1).maybeSingle();if(error)throw error;
+  if(data){if(data.state_rev!==remoteRev||(canEdit&&!full))await loadState(true);if(gRev!==null&&data.games_rev!==gRev)await loadNewGames();gRev=data.games_rev}setLive()}catch(e){setStatus('Can’t reach the club database',false)}}
+
+/* ---------- matching ---------- */
+function onCourt(){const s=new Set();for(const c of S.courts)if(c){c.a.forEach(i=>s.add(i));c.b.forEach(i=>s.add(i))}return s}
+function queue(){const oc=onCourt();return Object.keys(S.players).filter(id=>{const p=P(id);return p.present&&!p.paused&&!oc.has(id)})
+  .sort((x,y)=>(P(x).lastFree-P(y).lastFree)||(P(x).sg-P(y).sg)||P(x).name.localeCompare(P(y).name))}
+function splitCost(a,b){let c=Math.abs(avg(a)-avg(b))*2;c+=((S.pairs[pk(a[0],a[1])]||0)+(S.pairs[pk(b[0],b[1])]||0))*120;for(const x of a)for(const y of b)c+=(S.opps[pk(x,y)]||0)*60;return c}
+function bestSplit(g){let best=null;for(const [a,b] of [[[g[0],g[1]],[g[2],g[3]]],[[g[0],g[2]],[g[1],g[3]]],[[g[0],g[3]],[g[1],g[2]]]]){const c=splitCost(a,b);if(!best||c<best.cost)best={a,b,cost:c}}return best}
+const spread=g=>{const r=g.map(R);return Math.max(...r)-Math.min(...r)};
+const depthOf=()=>{const d=+S.settings.depth;return d>=3?Math.min(20,d):14};
+/* Ladder places (1 = top), counted across everyone in the system. */
+function rankMap(){const m={};Object.keys(S.players).sort((a,b)=>R(b)-R(a)).forEach((id,i)=>m[id]=i+1);return m}
+const gapOf=()=>{const g=S.settings.maxGap;return g===undefined||g===null||g===''?35:Math.max(0,Math.round(+g)||0)};
+const rankGap=(g,rk)=>{const r=g.map(x=>rk[x]||999);return Math.max(...r)-Math.min(...r)};
+/* Best three to join anchor `an` from candidate list `c` (queue order). lim = max ladder places apart (0 = no limit). */
+function bestFor(an,c,rk,lim,ww){let best=null,bc=Infinity;
+  for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)for(let k=j+1;k<c.length;k++){const g=[an,c[i],c[j],c[k]];
+    if(lim&&rankGap(g,rk)>lim)continue;const sp=bestSplit(g),v=spread(g)+sp.cost+(i+j+k)*ww;if(v<bc){bc=v;best=sp}}
+  return best}
+/* The longest waiter plays, with court-mates from the next `depth` players. With a level limit, the search widens to
+   the whole queue; if nobody suitable is waiting, that person may be passed over for up to 2 courts, then plays anyway. */
+function pickFour(q){if(q.length<4)return null;const W=depthOf(),ww=W<=3?12:8,rk=rankMap(),lim=gapOf();
+  const go=(b,skipped)=>{skipped.forEach(id=>P(id).skip=(P(id).skip||0)+1);[...b.a,...b.b].forEach(id=>P(id).skip=0);return b};
+  const skipped=[];
+  for(let a=0;a<q.length-3;a++){const an=q[a],rest=q.filter(x=>x!==an);
+    let b=bestFor(an,rest.slice(0,W),rk,lim,ww);if(b)return go(b,skipped);
+    b=bestFor(an,rest,rk,lim,ww);if(b)return go(b,skipped);
+    if((P(an).skip||0)>=2){b=bestFor(an,rest,rk,0,ww);b.wide=true;return go(b,skipped)}
+    skipped.push(an)}
+  const b=bestFor(q[0],q.slice(1),rk,0,ww);b.wide=true;return go(b,[])}
+function fill(){let n=0,wide=0;for(let i=0;i<S.courts.length;i++){if(S.courts[i])continue;const b=pickFour(queue());if(!b)break;if(b.wide)wide++;S.courts[i]={a:b.a,b:b.b,t:Date.now()};n++}
+  if(n){commit();toast((n===1?'1 court filled':n+' courts filled')+(wide?'. No closer match was waiting, so one game is wider than your level limit.':''))}else toast(S.courts.some(c=>!c)?'Need at least 4 players waiting':'All courts are in play')}
+/* Take one player off a court. mode 'left' = gone home (checked out), 'rest' = sitting out but staying.
+   The best-fitting waiting player (from the front of the queue) replaces them and the pairs are re-balanced. */
+function swapOut(ci,id,mode){const c=S.courts[ci],p=P(id);if(!c)return;const pick=outSel&&outSel.pick;outSel=null;
+  const rest=[...c.a,...c.b].filter(x=>x!==id);
+  if(mode==='queue'&&!(pick&&P(pick))&&!queue().length){toast('No one waiting to swap in');return}
+  if(mode==='left'){p.present=false;p.paused=false}else if(mode==='rest')p.paused=true;
+  else{const q0=queue();p.paused=false;p.lastFree=Math.min(p.lastFree,...q0.map(x=>P(x).lastFree))-1}
+  if(pick&&P(pick)&&!onCourt().has(pick)){const q2=P(pick);q2.present=true;q2.paused=false;const sw=x=>x===id?pick:x;
+    S.courts[ci]={a:c.a.map(sw),b:c.b.map(sw),t:Date.now()};delete draft[ci];commit();toast(nm(id)+(mode==='left'?' has left the session. ':mode==='rest'?' is resting. ':' is back at the front of the queue. ')+nm(pick)+' takes their place; teams are unchanged.');return}
+  const q0=queue(),rk=rankMap(),lim=gapOf(),fits=q0.filter(x=>!lim||rankGap([...rest,x],rk)<=lim),q=(fits.length?fits:q0).slice(0,10);
+  const what=mode==='left'?' has left the session':mode==='rest'?' is resting':' is back at the front of the queue';
+  if(!q.length){S.courts[ci]=null;delete draft[ci];commit();toast(nm(id)+what+'. No one was waiting, so the game was cancelled and the other three keep their place in the queue.');return}
+  let best=null,bc=Infinity;q.forEach((x,i)=>{const g=[...rest,x],sp=bestSplit(g),cc=spread(g)+sp.cost+i*12;if(cc<bc){bc=cc;best=sp}});
+  const inId=[...best.a,...best.b].find(x=>!rest.includes(x));
+  S.courts[ci]={a:best.a,b:best.b,t:Date.now()};delete draft[ci];commit();toast(nm(id)+what+'. '+nm(inId)+' is in and the pairs have been rebalanced.')}
+
+/* ---------- rating ---------- */
+function getDraft(ci){const c=S.courts[ci],d=draft[ci];return c&&d&&d.t===c.t?d:{}}
+function finish(ci){const c=S.courts[ci],d=getDraft(ci),sa=parseInt(d.a,10),sb2=parseInt(d.b,10);
+  if(!(sa>=0&&sb2>=0)||sa===sb2){toast('Enter both scores (no draws)');return}
+  const ra=avg(c.a),rb=avg(c.b),eA=expA(ra,rb),aWon=sa>sb2,margin=Math.abs(sa-sb2),wd=aWon?ra-rb:rb-ra;
+  const mult=Math.log(margin+1)/Math.log(7)*(2.2/(Math.max(wd,-1500)*0.001+2.2));
+  const now=Date.now(),dl={};
+  const apply=(ids,res,E)=>ids.forEach(id=>{const p=P(id);if(!p)return;const K=isNew(p)?S.settings.kNew:S.settings.k;const x=Math.round(K*mult*(res-E)*10)/10;dl[id]=x;p.r=Math.round((p.r+x)*10)/10;p.g++;res?p.w++:p.l++;p.sg++;p.lastFree=now});
+  apply(c.a,aWon?1:0,eA);apply(c.b,aWon?0:1,1-eA);bump(c.a,c.b,1);
+  const W=aWon?c.a:c.b,L=aWon?c.b:c.a;
+  const g={id:uid('g'),t:now,court:ci+1,w:W,l:L,wn:W.map(nm),ln:L.map(nm),ws:Math.max(sa,sb2),ls:Math.min(sa,sb2),d:dl};
+  S.courts[ci]=null;delete draft[ci];
+  commit().then(ok=>{if(ok){saveGame(g);toast('Result saved')}})}
+function bump(a,b,n){const add=(m,k)=>{m[k]=Math.max(0,(m[k]||0)+n);if(!m[k])delete m[k]};add(S.pairs,pk(a[0],a[1]));add(S.pairs,pk(b[0],b[1]));for(const x of a)for(const y of b)add(S.opps,pk(x,y))}
+function undo(id){const g=games.find(x=>x.id===id);if(!g)return;const cur=g.t>=S.sessionStart;
+  for(const pid in g.d){const p=P(pid);if(!p)continue;p.r=Math.round((p.r-g.d[pid])*10)/10;p.g=Math.max(0,p.g-1);g.w.includes(pid)?p.w=Math.max(0,p.w-1):p.l=Math.max(0,p.l-1);if(cur)p.sg=Math.max(0,p.sg-1)}
+  if(cur)bump(g.w,g.l,-1);commit().then(ok=>{if(ok){dropGame(id);toast('Game undone')}})}
+
+/* ---------- render ---------- */
+function render(){
+  if(!canEdit&&tab==='setup')tab='session';
+  document.body.classList.toggle('ro',!canEdit);['session','players','history','setup'].forEach(t=>document.body.classList.toggle('t-'+t,t===tab));
+  $('#authLbl').textContent=canEdit?'Sign out':'Organiser sign in';$('#authIc').setAttribute('href',canEdit?'#i-out':'#i-in');$('#authBtn').setAttribute('aria-label',canEdit?'Sign out':'Organiser sign in');$('#authBtn').classList.toggle('hide',LOCAL);
+  const ae=document.activeElement,keep=ae&&ae.classList&&ae.classList.contains('sc')?[ae.dataset.c,ae.dataset.s]:null,keepQ=!!(ae&&ae.classList&&ae.classList.contains('swq'));
+  const ps=Object.values(S.players),oc=onCourt(),q=queue();
+  $('#sPresent').textContent=ps.filter(p=>p.present).length;$('#sPlaying').textContent=oc.size;$('#sWaiting').textContent=q.length;
+  $('#nCourts').textContent=S.courts.length;
+  document.querySelectorAll('main').forEach(m=>m.classList.toggle('hide',m.id!=='tab-'+tab));
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  if(tab==='session'){renderCourts();renderQueue(q);if(canEdit)renderCheckin()}
+  if(tab==='players')renderLadder();
+  if(tab==='history')renderGames();
+  if(tab==='setup')renderSetup();
+  if(keep){const el=document.querySelector(`.sc[data-c="${keep[0]}"][data-s="${keep[1]}"]`);if(el)el.focus()}
+  if(keepQ){const el=document.querySelector('.swq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}
+}
+const isOut=(ci,id)=>!!(outSel&&outSel.c===ci&&outSel.id===id);
+const chip=(ci,id)=>`<div class="chip${isOut(ci,id)?' sel':''}"><span>${esc(nm(id))}<small>${Math.round(R(id))}</small></span>${canEdit?`<button data-act="swap" data-c="${ci}" data-id="${esc(id)}" aria-label="Replace ${esc(nm(id))}" aria-expanded="${isOut(ci,id)}"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>`:''}</div>`;
+/* Replacement picker: best fit first, then everyone waiting (queue order) and resting, filtered by the search box. */
+function swapOpts(){const q=(outSel.q||'').trim().toLowerCase(),tick='<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>';
+  const list=[...queue().map((x,i)=>[x,'Waiting · #'+(i+1)]),...Object.keys(S.players).filter(x=>P(x).present&&P(x).paused).map(x=>[x,'Resting'])];
+  const f=list.filter(([x])=>!q||nm(x).toLowerCase().includes(q));
+  return `<li><button class="opt" role="option" data-act="pickRep" data-id="" aria-selected="${!outSel.pick}"><span class="who">Best fit (automatic)<small>Closest level from the front of the queue</small></span>${tick}</button></li>`
+    +(f.map(([x,t])=>`<li><button class="opt" role="option" data-act="pickRep" data-id="${esc(x)}" aria-selected="${outSel.pick===x}"><span class="who">${esc(nm(x))}<small>${Math.round(R(x))} · ${t}</small></span>${tick}</button></li>`).join('')
+      ||`<li class="mute small" style="padding:8px 4px">${list.length?'No one matches “'+esc(outSel.q.trim())+'”.':'Nobody is waiting or resting.'}</li>`)}
+function swapPanel(ci){const id=outSel.id;
+  return `<div class="swp" role="group" aria-label="Replace ${esc(nm(id))}"><div class="swp-h"><b>Replace ${esc(nm(id))}</b><button class="ghost" data-act="outCancel" aria-label="Keep ${esc(nm(id))} on court" style="width:44px;padding:0"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="swq" type="search" placeholder="Search waiting players" aria-label="Search for a replacement" value="${esc(outSel.q||'')}" autocomplete="off" enterkeyhint="search"></div>
+  <ul class="opts" role="listbox" aria-label="Replacement" id="swOpts">${swapOpts()}</ul>
+  <div class="swp-f"><button class="pri" data-act="outSwap" data-c="${ci}" data-id="${esc(id)}"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg>Swap in</button></div>
+  <p class="note">${esc(nm(id))} goes to the front of the queue. Picking a name keeps the teams as they are; best fit may rebalance them.</p></div>`}
+function scoreBox(i,s,d){return canEdit?`<input class="sc" inputmode="numeric" pattern="[0-9]*" aria-label="Court ${i+1} ${s==='a'?'top':'bottom'} pair score" data-c="${i}" data-s="${s}" placeholder="–" value="${esc(d[s]??'')}">`:''}
+function renderCourts(){
+  if(outSel){const c=S.courts[outSel.c];if(!c||![...c.a,...c.b].includes(outSel.id))outSel=null}
+  $('#courts').innerHTML=S.courts.map((c,i)=>{
+    if(!c)return `<div class="court card"><div class="ch"><h3>Court ${i+1}</h3><span class="badge">Free</span></div><div class="mat empty">Empty court</div></div>`;
+    const e=Math.round(expA(avg(c.a),avg(c.b))*100),d=getDraft(i);
+    return `<div class="court card"><div class="ch"><h3>Court ${i+1}</h3><span class="badge" data-since="${c.t}">${mins(c.t)} min</span></div>
+    <div class="mat"><div class="half"><div class="names">${c.a.map(x=>chip(i,x)).join('')}</div>${scoreBox(i,'a',d)}</div>
+    <div class="net"><span aria-label="Win chance: top pair ${e}%, bottom pair ${100-e}%">${e}–${100-e}</span></div>
+    <div class="half"><div class="names">${c.b.map(x=>chip(i,x)).join('')}</div>${scoreBox(i,'b',d)}</div></div>
+    ${outSel&&outSel.c===i&&canEdit?swapPanel(i):''}${canEdit?`<div class="cf"><button class="pri" data-act="finish" data-c="${i}">Record result</button><button data-act="cancel" data-c="${i}" data-confirm>Cancel</button></div>`:''}</div>`}).join('')}
+function renderQueue(q){
+  $('#queue').innerHTML=q.length?q.map((id,i)=>{const p=P(id);return `<li><span class="pos">${i+1}</span><span class="n">${esc(p.name)}<span class="m">${Math.round(p.r)} · ${p.sg} played · <span data-since="${p.lastFree}">${mins(p.lastFree)} min</span></span></span>${canEdit?`<button data-act="rest" data-id="${esc(id)}">Rest</button><button data-act="leave" data-id="${esc(id)}" data-confirm>Left</button>`:''}</li>`}).join('')
+    :`<li class="mute" style="padding:12px">${Object.keys(S.players).length?'No one waiting right now.':'No players yet.'}</li>`;
+  const r=Object.keys(S.players).filter(id=>P(id).present&&P(id).paused);
+  $('#resting').innerHTML=r.length?`<h3 style="margin:8px 0">Resting</h3><ol class="q">${r.map(id=>`<li><span class="n">${esc(nm(id))}</span>${canEdit?`<button data-act="back" data-id="${esc(id)}">Back in</button><button data-act="leave" data-id="${esc(id)}" data-confirm>Left</button>`:''}</li>`).join('')}</ol>`:''}
+function renderCheckin(){const f=$('#ciSearch').value.trim().toLowerCase();
+  const ids=Object.keys(S.players).filter(id=>!f||P(id).name.toLowerCase().includes(f)).sort((a,b)=>P(a).name.localeCompare(P(b).name));
+  $('#checkin').innerHTML=ids.map(id=>`<button class="pc" data-act="toggle" data-id="${esc(id)}" aria-pressed="${!!P(id).present}">${esc(P(id).name)}</button>`).join('')||'<span class="mute">No matching players. Add them in the Ladder tab.</span>'}
+function renderLadder(){
+  const f=$('#ladSearch').value.trim().toLowerCase();
+  const all=Object.keys(S.players).sort((a,b)=>R(b)-R(a));
+  const rows=all.map((id,i)=>[id,i+1]).filter(([id])=>!f||P(id).name.toLowerCase().includes(f));
+  $('#ladder').innerHTML=rows.map(([id,rk])=>{const p=P(id);return `<tr data-act="view" data-id="${esc(id)}" tabindex="0" aria-current="${id===selId}"><td class="rk">${rk}</td><td>${esc(p.name)}${isNew(p)?'<span class="prov">New</span>':''}</td><td class="r"><b>${Math.round(p.r)}</b></td><td class="r">${p.g}</td><td class="r">${p.w}–${p.l}</td></tr>`}).join('')||`<tr><td colspan="5" class="mute">${all.length?'No matching players.':'No players yet.'}</td></tr>`;
+  const p=selId&&P(selId);
+  if(!p){$('#profile').innerHTML='';return}
+  const rk=all.indexOf(selId)+1,mine=games.filter(g=>g.d&&selId in g.d).slice(0,12);
+  const line=g=>{const won=g.w.includes(selId),mate=(won?g.w:g.l).find(x=>x!==selId),opp=won?g.l:g.w,v=g.d[selId]||0;
+    return `<li><span>${won?'Won':'Lost'} ${won?g.ws+'–'+g.ls:g.ls+'–'+g.ws} with ${esc(nm(mate))} v ${esc(opp.map(nm).join(' & '))}</span><span class="${v>=0?'up':'dn'}" style="white-space:nowrap">${v>=0?'+':''}${v.toFixed(1)}</span></li>`};
+  $('#profile').innerHTML=`<div class="card panel" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${esc(p.name)}</h3><button data-act="closeView">Close</button></div>
+    <div class="big"><div><b>${Math.round(p.r)}</b>rating</div><div><b>${rk}</b>of ${all.length}</div><div><b>${p.w}–${p.l}</b>won–lost</div><div><b>${p.g?Math.round(p.w/p.g*100):0}%</b>win rate</div></div>
+    <ul class="mini">${mine.map(line).join('')||'<li class="mute">No games yet.</li>'}</ul>
+    ${canEdit?`<div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px"><div class="kv"><label for="eName">Name</label><input id="eName" value="${esc(p.name)}"></div>
+    <div class="kv"><label for="eR">Rating${p.g?' <span class="mute" style="font-size:14px">(manual adjustment)</span>':''}</label><input id="eR" type="number" min="500" max="3000" value="${Math.round(p.r)}"></div>
+    <div class="row"><button class="pri" data-act="saveEdit">Save changes</button><button class="dang" data-act="delP" data-confirm>Delete player</button></div></div>`:''}</div>`}
+function renderGames(){
+  $('#games').innerHTML=games.length?games.slice(0,200).map(g=>{const t=new Date(g.t);const dd=[...g.w,...g.l].map(id=>{const v=(g.d&&g.d[id])||0;return `${esc(nm(id))} <span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(1)}</span>`}).join(' · ');
+    return `<li class="card"><span><b>${esc(g.wn.join(' & '))}</b> beat ${esc(g.ln.join(' & '))}</span><span class="sc2">${g.ws}–${g.ls}</span><span class="d">Court ${g.court} · ${t.toLocaleDateString('en-GB')} ${t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}<br>${dd}</span>${canEdit?`<button data-act="undo" data-id="${esc(g.id)}" data-confirm style="grid-column:1/-1;justify-self:start">Undo</button>`:''}</li>`}).join('')
+    :'<li class="mute">No games recorded yet.</li>'}
+function renderSetup(){$('#depth').value=depthOf();$('#maxGap').value=gapOf();$('#kStd').value=S.settings.k;$('#kNew').value=S.settings.kNew;$('#nNew').value=S.settings.newGames}
+
+/* ---------- events ---------- */
+function backupText(){return JSON.stringify({app:'smart-badminton',saved:new Date().toISOString(),state:S,games})}
+const acts={
+  auth(){if(canEdit){sb.auth.signOut().finally(()=>{canEdit=false;full=false;try{localStorage.setItem('smartbad_org','0')}catch(e){}setLive();render();toast('Signed out')});return}$('#signin').classList.toggle('hide');if(!$('#signin').classList.contains('hide'))$('#siEmail').focus()},
+  'courts-'(){const i=S.courts.length-1;if(i<0)return;if(S.courts[i]){toast('Court '+(i+1)+' is in play');return}S.courts.pop();S.settings.courts=S.courts.length;commit()},
+  'courts+'(){if(S.courts.length>=16)return;S.courts.push(null);S.settings.courts=S.courts.length;commit()},
+  fill,
+  finish:b=>finish(+b.dataset.c),
+  cancel:b=>{S.courts[+b.dataset.c]=null;delete draft[+b.dataset.c];commit()},
+  swap:b=>{const c=+b.dataset.c,id=b.dataset.id;outSel=isOut(c,id)?null:{c,id,q:'',pick:null};render()},
+  pickRep:b=>{if(!outSel)return;outSel.pick=b.dataset.id||null;const l=$('#swOpts');if(l)l.innerHTML=swapOpts()},
+  outSwap:b=>swapOut(+b.dataset.c,b.dataset.id,'queue'),
+  outLeft:b=>swapOut(+b.dataset.c,b.dataset.id,'left'),
+  outRest:b=>swapOut(+b.dataset.c,b.dataset.id,'rest'),
+  outCancel(){outSel=null;render()},
+  depth:b=>{S.settings.depth=+b.dataset.v;commit();toast('Looking at the next '+b.dataset.v+' players')},
+  leave:b=>{const p=P(b.dataset.id);p.present=false;p.paused=false;commit();toast(p.name+' has left the session')},
+  rest:b=>{P(b.dataset.id).paused=true;commit()},
+  back:b=>{P(b.dataset.id).paused=false;commit()},
+  toggle:b=>{const id=b.dataset.id,p=P(id);if(p.present&&onCourt().has(id)){toast(p.name+' is on court right now');return}p.present=!p.present;p.paused=false;p.lastFree=Date.now();commit()},
+  newSession(){for(const p of Object.values(S.players)){p.present=false;p.paused=false;p.sg=0;p.skip=0}S.courts=S.courts.map(()=>null);S.pairs={};S.opps={};S.sessionStart=Date.now();for(const k in draft)delete draft[k];commit();toast('New session started')},
+  addPlayers(){const lines=$('#addTxt').value.split('\n').map(l=>l.trim()).filter(Boolean);let n=0;const have=new Set(Object.values(S.players).map(p=>p.name.toLowerCase()));
+    for(const l of lines){const m=l.match(/^(.*?)(?:[,\t]\s*(\d{3,4}))?$/);const name=m[1].trim();if(!name||have.has(name.toLowerCase()))continue;have.add(name.toLowerCase());
+      const id=uid('p');S.players[id]={name,r:m[2]?+m[2]:1500,g:0,w:0,l:0,sg:0,present:false,paused:false,lastFree:Date.now()};n++}
+    if(!n){toast('No new names to add');return}$('#addTxt').value='';commit();toast(`Added ${n} player${n>1?'s':''}`)},
+  view:b=>{selId=b.dataset.id;render();$('#profile').scrollIntoView({block:'nearest',behavior:'smooth'})},
+  closeView(){selId=null;render()},
+  saveEdit(){const p=P(selId);if(!p)return;const n=$('#eName').value.trim(),er=$('#eR'),r=er?parseFloat(er.value):NaN;if(n)p.name=n;if(isFinite(r)&&Math.round(r)!==Math.round(p.r))p.r=r;commit();toast('Saved')},
+  delP(){if(onCourt().has(selId)){toast('Take them off court first');return}delete S.players[selId];selId=null;commit();toast('Player deleted')},
+  undo:b=>undo(b.dataset.id),
+  async resetRatings(){for(const p of Object.values(S.players)){Object.assign(p,{r:1500,g:0,w:0,l:0,sg:0,settled:false})}S.courts=S.courts.map(()=>null);S.pairs={};S.opps={};S.sessionStart=Date.now();
+    if(await commit()&&await clearGames())toast('Ratings reset and results cleared')},
+  async wipe(){if($('#wipeTxt').value.trim().toUpperCase()!=='DELETE'){toast('Type DELETE in the box first');return}
+    const keep=S.settings,n=S.courts.length;S=DEF();S.settings=keep;S.courts=Array(n).fill(null);S.rev=1;selId=null;
+    if(await commit()&&await clearGames()){$('#wipeTxt').value='';toast('Everything deleted: blank club')}},
+  dlBk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='smart-badminton-backup-'+new Date().toLocaleDateString('en-GB').split('/').reverse().join('-')+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded')},
+  async copyBk(){const t=backupText();$('#bk').value=t;try{await navigator.clipboard.writeText(t);toast('Backup copied')}catch(e){$('#bk').select();toast('Backup is in the box: select all and copy')}},
+  async restoreBk(){let o;try{o=JSON.parse($('#bk').value);if(!o.state||!o.state.players)throw 0}catch(e){toast('That doesn’t look like a backup');return}
+    const rev=S.rev||0;S=normalise(o.state);S.rev=rev;const gs=o.games||[];games=gs;
+    const ok=await commit();if(!ok&&!LOCAL)return;
+    if(sb)for(let i=0;i<gs.length;i+=200){const {error}=await sb.from('games').upsert(gs.slice(i,i+200).map(g=>({id:g.id,t:g.t,data:g})));if(error){toast('Games restore failed: '+error.message);return}}
+    if(sb)await loadGames();toast('Backup restored')}
+};
+const VIEW_OK=new Set(['auth','view','closeView','dlBk','copyBk']);
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;render();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(!canEdit&&!VIEW_OK.has(b.dataset.act))return;
+  if(b.hasAttribute('data-confirm')&&!b.dataset.armed){b.dataset.armed='1';b.dataset.lbl=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=b.dataset.lbl}},4000);return}
+  const f=acts[b.dataset.act];if(f)f(b)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr[data-act]')){e.preventDefault();e.target.click()}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.classList.contains('sc')){const c=+t.dataset.c,ct=S.courts[c];if(!ct)return;if(!draft[c]||draft[c].t!==ct.t)draft[c]={t:ct.t};t.value=t.value.replace(/\D/g,'').slice(0,2);draft[c][t.dataset.s]=t.value}
+  else if(t.classList.contains('swq')){if(outSel){outSel.q=t.value;const l=$('#swOpts');if(l)l.innerHTML=swapOpts()}}
+  else if(t.id==='ciSearch')renderCheckin();
+  else if(t.id==='ladSearch')renderLadder()});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='maxGap'){const v=Math.round(+t.value);if(v>=0&&v<=500){S.settings.maxGap=v;commit()}else renderSetup()}
+  else if(t.id==='depth'){const v=Math.round(+t.value);if(v>=3&&v<=20){S.settings.depth=v;commit()}else renderSetup()}
+  else if(t.id==='kStd'||t.id==='kNew'||t.id==='nNew'){const v=parseFloat(t.value);if(!isFinite(v)||v<0)return;S.settings[{kStd:'k',kNew:'kNew',nNew:'newGames'}[t.id]]=v;commit()}
+  else if(t.classList.contains('pick')){if(outSel)outSel.pick=t.value||null}
+  else if(t.id==='bkFile'){const f=t.files[0];if(!f)return;f.text().then(x=>{$('#bk').value=x;toast('Loaded: now tap Restore backup')})}});
+$('#siForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb){toast('Can’t reach the club database');return}
+  const {error}=await sb.auth.signInWithPassword({email:$('#siEmail').value.trim(),password:$('#siPass').value});
+  if(error){toast('Sign in failed: '+error.message);return}
+  if(!(await checkAuth())){await sb.auth.signOut();toast('That account isn’t on the organiser list');return}
+  $('#siPass').value='';$('#signin').classList.add('hide');try{await loadState(true)}catch(e){}setLive();render();toast('Signed in as organiser')});
+setInterval(()=>document.querySelectorAll('[data-since]').forEach(el=>el.textContent=mins(+el.dataset.since)+' min'),30000);
+document.addEventListener('visibilitychange',()=>{if(!sb)return;
+  if(document.hidden){clearTimeout(hideT);hideT=setTimeout(()=>{if(ch){const c=ch;ch=null;sb.removeChannel(c).catch(()=>{})}},60000)}
+  else{clearTimeout(hideT);subscribe();refresh()}});
+setInterval(()=>{if(!document.hidden)refresh()},60000);
+if(!S.courts.length)S.courts=Array(S.settings.courts||6).fill(null);
+render();
+(async()=>{
+  if(LOCAL){setLive();return}
+  if(!window.supabase){setStatus('Offline: showing last saved',false);return}
+  /* Give up on any request after 10 s, so a weak hall signal can't leave the page hanging. */
+  const tfetch=(u,o={})=>{if(o.signal||!window.AbortController)return fetch(u,o);const ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);return fetch(u,{...o,signal:ac.signal}).finally(()=>clearTimeout(t))};
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:tfetch}});
+  try{await checkAuth();if(pendingSync&&canEdit)retrySync();else await loadState(true);await loadGames();const r=await sb.from('club_rev').select('games_rev').eq('id',1).maybeSingle();gRev=r.data?r.data.games_rev:0;subscribe();setLive()}
+  catch(e){setStatus('Can’t reach the club database: showing last saved',false)}
+  render();
+})();
+}
+</script>
+</body>
+</html>
