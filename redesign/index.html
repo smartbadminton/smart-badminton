@@ -114,7 +114,6 @@ body:not(.t-session) .kpis{display:none}
 [data-look=bento] .kpi b{font-size:28px}
 [data-look=bento] .kpi.hl{background:var(--accent-soft)}
 [data-look=bento] #status{grid-column:1/-1;margin-left:0}
-[data-look=bento] .mat:not(.empty){border:0}
 [data-look=bento] .court{gap:14px}
 #signin{background:var(--surface);border-bottom:1px solid var(--line)}
 #signin form{display:grid;gap:10px;max-width:420px;padding-block:16px}
@@ -148,27 +147,26 @@ nav.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 v
 .step button{border:0;width:44px;padding:0;font-size:20px;background:none}
 .step b{min-width:2.2ch;text-align:center;font:600 17px var(--font-b);font-variant-numeric:tabular-nums}
 
-/* courts */
-.courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.court{padding:14px;display:grid;gap:12px;align-content:start}
+/* courts: the original green mats, chips and score boxes, kept as they were */
+.courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.court{padding:12px;display:grid;gap:10px;align-content:start}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .badge{font-size:13px;color:var(--ink-2);white-space:nowrap}
-.mat{background:var(--mat);border:1px solid var(--mat-line);border-radius:var(--r-md);color:var(--mat-ink);position:relative}
-.half{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px}
-.names{flex:1;display:grid}
-.chip{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;font-weight:550;transition:background-color var(--t-fast) var(--ease)}
-.chip+.chip{border-top:1px solid var(--mat-line)}
+.mat{background:linear-gradient(180deg,#166534,#14532D);border:2px solid rgb(255 255 255/.85);border-radius:var(--r-sm);color:#fff;position:relative}
+.half{display:flex;align-items:center;gap:10px;padding:10px}
+.names{flex:1;display:grid;gap:6px}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgb(0 0 0/.22);border-radius:var(--r-sm);padding:0 0 0 10px;font-weight:600;min-height:44px;border:2px solid transparent;transition:border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
 .chip>span{overflow-wrap:anywhere;line-height:1.25;padding-block:6px}
-.chip small{font-weight:450;color:var(--ink-2);margin-left:8px;font-size:13px;font-variant-numeric:tabular-nums}
-.chip button{min-height:44px;width:44px;padding:0;background:transparent;border:0;color:var(--ink-2)}
-@media(hover:hover){.chip button:hover{color:var(--ink)}}
-.chip.sel{background:var(--accent-soft);padding-left:8px;margin-left:-8px;border-radius:var(--r-sm)}
-.sc{width:56px;min-height:56px;text-align:center;font:var(--h-weight) 24px var(--font-h);background:var(--surface);color:var(--ink);border:1px solid var(--mat-line);padding:0;flex:none;border-radius:var(--r-sm)}
-.sc::placeholder{color:var(--ink-2);opacity:.5}
-.net{border-top:1px solid var(--mat-line);position:relative;height:0;margin:0 12px}
-.net span{position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:var(--mat);border:1px solid var(--mat-line);color:var(--ink-2);font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.mat.empty{min-height:120px;display:grid;place-items:center;background:transparent;border-style:dashed;border-color:var(--line);color:var(--ink-2);font-size:15px;font-weight:500}
-.cf{display:flex;gap:8px}.cf .pri{flex:1}.cf button:not(.pri){background:transparent}
+.chip small{font-weight:500;opacity:.85;margin-left:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.chip button{min-height:44px;width:44px;padding:0;background:transparent;border:0;color:#fff;opacity:.85}
+@media(hover:hover){.chip button:hover{opacity:1}}
+.chip.sel{border-color:#FDE68A;background:rgb(255 255 255/.18)}
+.sc{width:60px;min-height:52px;text-align:center;font:700 26px var(--font-h);background:#fff;color:#0F172A;border:0;padding:0;flex:none;border-radius:var(--r-sm)}
+.sc::placeholder{color:#94A3B8}
+.net{border-top:2px dashed rgb(255 255 255/.9);position:relative;height:0;margin:0 10px}
+.net span{position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;color:#14532D;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mat.empty{min-height:150px;display:grid;place-items:center;font-weight:600;font-size:17px;opacity:.9}
+.cf{display:flex;gap:8px}.cf .pri{flex:1}
 [data-look=scoreboard] .sc{font-size:28px}
 [data-look=scoreboard] .court .ch h3{font-size:22px}
 /* swap panel */
