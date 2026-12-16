@@ -595,7 +595,7 @@ function renderCourts(){
     const e=Math.round(expA(avg(c.a),avg(c.b))*100),d=getDraft(i);
     return `<div class="court card"><div class="ch"><h3>Court ${i+1}</h3><span class="badge" data-since="${c.t}">${mins(c.t)} min</span></div>
     <div class="mat"><div class="half"><div class="names">${c.a.map(x=>chip(i,x)).join('')}</div>${scoreBox(i,'a',d)}</div>
-    <div class="net"><span aria-label="Win chance: top pair ${e}%, bottom pair ${100-e}%">${e}–${100-e}</span></div>
+    <div class="net"><span aria-label="Win chance: top pair ${e}%, bottom pair ${100-e}%">${e}% · ${100-e}%</span></div>
     <div class="half"><div class="names">${c.b.map(x=>chip(i,x)).join('')}</div>${scoreBox(i,'b',d)}</div></div>
     ${outSel&&outSel.c===i&&canEdit?swapPanel(i):''}${canEdit?`<div class="cf"><button class="pri" data-act="finish" data-c="${i}">Record result</button><button data-act="cancel" data-c="${i}" data-confirm>Cancel</button></div>`:''}</div>`}).join('')}
 function renderQueue(q){
