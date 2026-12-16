@@ -306,7 +306,7 @@ footer a{color:var(--ink);font-weight:550}
   <div class="sec-h"><h2>Ladder</h2><span class="mute small">Tap a name for rating and recent games</span></div>
   <div class="srch" style="max-width:420px;margin-bottom:12px"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="ladSearch" type="search" placeholder="Find a player" aria-label="Find a player"></div>
   <div class="lad-grid">
-    <div class="card ladder-wrap"><table><thead><tr><th>#</th><th>Player</th><th class="r">Rating</th><th class="r">Games</th><th class="r">W–L</th></tr></thead><tbody id="ladder"></tbody></table></div>
+    <div class="card ladder-wrap"><table><thead><tr><th>#</th><th>Player</th><th class="r">Rating</th><th class="r">Games</th><th class="r">W-L</th></tr></thead><tbody id="ladder"></tbody></table></div>
     <div id="profile"></div>
       <div class="card panel ed add-p">
         <h3>Add players</h3>
@@ -338,7 +338,7 @@ footer a{color:var(--ink);font-weight:550}
     <div class="kv"><label for="kStd">Rating swing (K) for regulars</label><input id="kStd" type="number" min="4" max="80"></div>
     <div class="kv"><label for="kNew">Rating swing for new players</label><input id="kNew" type="number" min="4" max="120"></div>
     <div class="kv"><label for="nNew">Games before a player counts as settled</label><input id="nNew" type="number" min="0" max="50"></div>
-    <p class="mute small" style="margin:0">Wins always gain and losses always lose. The size of the change grows with the margin (21–8 moves more than 21–19) and shrinks when the favourite wins as expected. Team strength is the average of the two partners.</p>
+    <p class="mute small" style="margin:0">Wins always gain and losses always lose. The size of the change grows with the margin (21-8 moves more than 21-19) and shrinks when the favourite wins as expected. Team strength is the average of the two partners.</p>
   </fieldset>
   <fieldset class="card"><legend>Backup</legend>
     <p class="mute small" style="margin:0">A backup is also saved automatically every day. To restore one, load the file and confirm.</p>
@@ -555,7 +555,7 @@ function swapPanel(ci){const id=outSel.id;
   <ul class="opts" role="listbox" aria-label="Replacement" id="swOpts">${swapOpts()}</ul>
   <div class="swp-f"><button class="pri" data-act="outSwap" data-c="${ci}" data-id="${esc(id)}"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg>Swap in</button></div>
   <p class="note">${esc(nm(id))} goes to the front of the queue. Picking a name keeps the teams as they are; best fit may rebalance them.</p></div>`}
-function scoreBox(i,s,d){return canEdit?`<input class="sc" inputmode="numeric" pattern="[0-9]*" aria-label="Court ${i+1} ${s==='a'?'top':'bottom'} pair score" data-c="${i}" data-s="${s}" placeholder="–" value="${esc(d[s]??'')}">`:''}
+function scoreBox(i,s,d){return canEdit?`<input class="sc" inputmode="numeric" pattern="[0-9]*" aria-label="Court ${i+1} ${s==='a'?'top':'bottom'} pair score" data-c="${i}" data-s="${s}" placeholder="-" value="${esc(d[s]??'')}">`:''}
 function renderCourts(){
   if(outSel){const c=S.courts[outSel.c];if(!c||![...c.a,...c.b].includes(outSel.id))outSel=null}
   $('#courts').innerHTML=S.courts.map((c,i)=>{
@@ -578,21 +578,21 @@ function renderLadder(){
   const f=$('#ladSearch').value.trim().toLowerCase();
   const all=Object.keys(S.players).sort((a,b)=>R(b)-R(a));
   const rows=all.map((id,i)=>[id,i+1]).filter(([id])=>!f||P(id).name.toLowerCase().includes(f));
-  $('#ladder').innerHTML=rows.map(([id,rk])=>{const p=P(id);return `<tr data-act="view" data-id="${esc(id)}" tabindex="0" aria-current="${id===selId}"><td class="rk">${rk}</td><td>${esc(p.name)}${isNew(p)?'<span class="prov">New</span>':''}</td><td class="r"><b>${Math.round(p.r)}</b></td><td class="r">${p.g}</td><td class="r">${p.w}–${p.l}</td></tr>`}).join('')||`<tr><td colspan="5" class="mute">${all.length?'No matching players.':'No players yet.'}</td></tr>`;
+  $('#ladder').innerHTML=rows.map(([id,rk])=>{const p=P(id);return `<tr data-act="view" data-id="${esc(id)}" tabindex="0" aria-current="${id===selId}"><td class="rk">${rk}</td><td>${esc(p.name)}${isNew(p)?'<span class="prov">New</span>':''}</td><td class="r"><b>${Math.round(p.r)}</b></td><td class="r">${p.g}</td><td class="r">${p.w}-${p.l}</td></tr>`}).join('')||`<tr><td colspan="5" class="mute">${all.length?'No matching players.':'No players yet.'}</td></tr>`;
   const p=selId&&P(selId);
   if(!p){$('#profile').innerHTML='';return}
   const rk=all.indexOf(selId)+1,mine=games.filter(g=>g.d&&selId in g.d).slice(0,12);
   const line=g=>{const won=g.w.includes(selId),mate=(won?g.w:g.l).find(x=>x!==selId),opp=won?g.l:g.w,v=g.d[selId]||0;
-    return `<li><span>${won?'Won':'Lost'} ${won?g.ws+'–'+g.ls:g.ls+'–'+g.ws} with ${esc(nm(mate))} v ${esc(opp.map(nm).join(' & '))}</span><span class="${v>=0?'up':'dn'}" style="white-space:nowrap">${v>=0?'+':''}${v.toFixed(1)}</span></li>`};
+    return `<li><span>${won?'Won':'Lost'} ${won?g.ws+'-'+g.ls:g.ls+'-'+g.ws} with ${esc(nm(mate))} v ${esc(opp.map(nm).join(' & '))}</span><span class="${v>=0?'up':'dn'}" style="white-space:nowrap">${v>=0?'+':''}${v.toFixed(1)}</span></li>`};
   $('#profile').innerHTML=`<div class="card panel" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${esc(p.name)}</h3><button data-act="closeView">Close</button></div>
-    <div class="big"><div><b>${Math.round(p.r)}</b>rating</div><div><b>${rk}</b>of ${all.length}</div><div><b>${p.w}–${p.l}</b>won–lost</div><div><b>${p.g?Math.round(p.w/p.g*100):0}%</b>win rate</div></div>
+    <div class="big"><div><b>${Math.round(p.r)}</b>rating</div><div><b>${rk}</b>of ${all.length}</div><div><b>${p.w}-${p.l}</b>won-lost</div><div><b>${p.g?Math.round(p.w/p.g*100):0}%</b>win rate</div></div>
     <ul class="mini">${mine.map(line).join('')||'<li class="mute">No games yet.</li>'}</ul>
     ${canEdit?`<div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px"><div class="kv"><label for="eName">Name</label><input id="eName" value="${esc(p.name)}"></div>
     <div class="kv"><label for="eR">Rating${p.g?' <span class="mute" style="font-size:14px">(manual adjustment)</span>':''}</label><input id="eR" type="number" min="500" max="3000" value="${Math.round(p.r)}"></div>
     <div class="row"><button class="pri" data-act="saveEdit">Save changes</button><button class="dang" data-act="delP" data-confirm>Delete player</button></div></div>`:''}</div>`}
 function renderGames(){
   $('#games').innerHTML=games.length?games.slice(0,200).map(g=>{const t=new Date(g.t);const dd=[...g.w,...g.l].map(id=>{const v=(g.d&&g.d[id])||0;return `${esc(nm(id))} <span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(1)}</span>`}).join(' · ');
-    return `<li class="card"><span><b>${esc(g.wn.join(' & '))}</b> beat ${esc(g.ln.join(' & '))}</span><span class="sc2">${g.ws}–${g.ls}</span><span class="d">Court ${g.court} · ${t.toLocaleDateString('en-GB')} ${t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}<br>${dd}</span>${canEdit?`<button data-act="undo" data-id="${esc(g.id)}" data-confirm style="grid-column:1/-1;justify-self:start">Undo</button>`:''}</li>`}).join('')
+    return `<li class="card"><span><b>${esc(g.wn.join(' & '))}</b> beat ${esc(g.ln.join(' & '))}</span><span class="sc2">${g.ws}-${g.ls}</span><span class="d">Court ${g.court} · ${t.toLocaleDateString('en-GB')} ${t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}<br>${dd}</span>${canEdit?`<button data-act="undo" data-id="${esc(g.id)}" data-confirm style="grid-column:1/-1;justify-self:start">Undo</button>`:''}</li>`}).join('')
     :'<li class="mute">No games recorded yet.</li>'}
 function renderSetup(){$('#depth').value=depthOf();$('#maxGap').value=gapOf();$('#kStd').value=S.settings.k;$('#kNew').value=S.settings.kNew;$('#nNew').value=S.settings.newGames}
 
